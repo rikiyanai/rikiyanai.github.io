@@ -1803,12 +1803,16 @@ END SPEC
   .gesture-guide{font-size:11px;line-height:1.45;color:#55616a;background:#f3f6f8;border-radius:7px;padding:6px 8px}
   .slice-summary{padding:8px 14px;border-bottom:1px solid #e5e8eb;background:#f8fafb;
     font-size:11.5px;line-height:1.45;color:#46535d}
+  .slice-people{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px;max-height:180px;overflow:auto}
+  .slice-people:empty{display:none}
+  .slice-people button{min-height:44px;padding:7px 10px;border:1px solid #cbd0d4;border-radius:8px;background:#fff;text-align:left;cursor:pointer}
+  .slice-people small{display:block;color:var(--muted)}
   .canvas-box{
     padding:14px;display:block;overflow:auto;background:#fcfcfd;max-height:74vh
   }
   canvas{
     display:block;max-width:none;background:linear-gradient(180deg,#fefefe,#f6f7f9);
-    border:1px solid #e2e6ea;border-radius:10px;cursor:grab;touch-action:none
+    border:1px solid #e2e6ea;border-radius:10px;cursor:grab;touch-action:none;user-select:none
   }
   canvas.dragging{cursor:grabbing}
   .footer-note{
@@ -1821,7 +1825,7 @@ END SPEC
   }
   .tree-mobile-note{display:none}
   .tree-node:focus-visible rect{stroke:#1b63a0;stroke-width:3}
-  @media (max-width:600px){
+  @media (max-width:600px), (pointer:coarse) and (max-width:1000px), (max-height:500px) and (max-width:1000px){
     header{padding:14px 14px 6px}
     .toolbar{padding:8px 14px 12px;gap:8px}
     .toolbar button,.kuni-link,.kuni-head button,.cyl-controls button{min-height:44px}
@@ -1836,6 +1840,12 @@ END SPEC
     .kuni-card,.artifact-body,aside{overflow-wrap:anywhere}
     .range-block{min-width:0;flex-wrap:wrap;max-width:100%}
     .cyl-primary .range-block input{min-width:0;flex-basis:120px}
+    .canvas-box{padding:8px;max-height:none;overflow:hidden}
+    .cyl-controls{padding:10px;gap:8px}
+    .cyl-primary{gap:6px}
+    .cyl-primary button{flex:1 1 44%;min-height:44px}
+    .slice-summary{max-height:90px;overflow:auto}
+    .advanced-controls summary{min-height:44px;padding-top:10px}
     #lightbox{padding:8px}
     #lightboxInner{flex-direction:column;min-width:0}
     #lightboxPane,#lightboxSide{flex:1 1 auto;min-width:0}
@@ -1939,7 +1949,7 @@ END SPEC
             <button id="sideOn" type="button">show the full journey</button>
             <button id="view3dReset" type="button">start over</button>
           </div>
-          <div class="gesture-guide"><b>Tip:</b> choose <b>show the map</b> for a flat world map with both sides of the family on it at once. Drag to turn the family journey, use the mouse wheel to zoom, and choose a name or place to read more.</div>
+          <div class="gesture-guide"><b>Explore:</b> drag with one finger to turn the journey. Pinch to zoom and move two fingers together to pan. Tap a point or choose a family name below the map for details. With a mouse, drag to turn, Alt-drag to pan, and use the wheel to zoom. Choose <b>show the map</b> to see both family branches at once.</div>
           <details class="advanced-controls">
             <summary>More view controls</summary>
             <div class="advanced-controls-body">
@@ -1973,8 +1983,9 @@ END SPEC
         </div>
         <div id="sliceSummary" class="slice-summary" aria-live="polite"></div>
         <div class="canvas-box">
-          <canvas id="cylinderCanvas" width="1400" height="900" tabindex="0" aria-label="Interactive family places through time"></canvas>
+          <canvas id="cylinderCanvas" width="1400" height="900" tabindex="0" aria-label="Interactive family places through time. One finger turns; pinch to zoom; two fingers pan. Family names below open details."></canvas>
         </div>
+        <div id="slicePeople" class="slice-people" aria-label="Family members shown in the selected year"></div>
         <div class="footer-note">
           Choose a person, place or event to read its story and see the family sources behind it.
           Move the year control to follow the family through time. A dotted ring means that a detail is still being checked.
@@ -2704,7 +2715,7 @@ function showDetail(item){
   const linked = item.people ? item.people.map(id=>personById(id)?.name).filter(Boolean) : (item.linkedPeople || []);
   const artifacts=item.artifacts||[];
   const dateText=item.dateLabel || (item.date ? new Date(item.date+"T00:00:00Z").toLocaleDateString(undefined,{timeZone:"UTC",year:"numeric",month:"long",day:"numeric"}) : "undated");
-  const kindLabel=item.kind==="shared"?"shared family event":
+  const kindLabel=item.kind==="person"?"family member":item.kind==="shared"?"shared family event":
     item.kind==="person_at_slice"?"person shown in this year":
     item.kind==="place"?"family place":"family event";
   const uncertainConfidence=item.confidence&&/(low|candidate|pending|unresolved|unknown)/i.test(item.confidence);
@@ -2980,7 +2991,18 @@ document.getElementById("show3d").addEventListener("click",()=>{
   document.getElementById("head2d").classList.add("view-hidden");
   document.getElementById("zoomTools").classList.add("view-hidden");
   document.getElementById("goPresent").classList.add("view-hidden");
+  if(compact3D()&&!phone3dInitialized){
+    phone3dInitialized=true;
+    cameraYawDeg=-90; cameraPitchDeg=0; cylinderRollDeg=0; viewZoom=3.1; panX=0; panY=0;
+    document.getElementById("yawRange").value=cameraYawDeg;
+    document.getElementById("pitchRange").value=cameraPitchDeg;
+    document.getElementById("rotRange").value=cylinderRollDeg;
+    document.getElementById("zoom3dRange").value=viewZoom;
+  }
   drawSideCylinder();
+  if(compact3D()){
+    requestAnimationFrame(()=>document.getElementById("view3d").scrollIntoView({block:"start"}));
+  }
 });
 
 document.getElementById("showKuni").addEventListener("click",()=>{
@@ -3013,8 +3035,15 @@ let viewZoom=Number(document.getElementById("zoom3dRange").value);
 let panX=0, panY=0;
 let cylinderHitRegions=[];
 
-const BASE_CANVAS_W=1400;
-const BASE_CANVAS_H=900;
+let BASE_CANVAS_W=1400;
+let BASE_CANVAS_H=900;
+let sceneScale=1;
+let canvasPixelRatio=1;
+let phone3dInitialized=false;
+
+function compact3D(){
+  return window.matchMedia("(max-width:600px), (pointer:coarse) and (max-width:1000px), (max-height:500px) and (max-width:1000px)").matches;
+}
 
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function deg2rad(v){ return v*Math.PI/180; }
@@ -3225,12 +3254,12 @@ function cameraTransform(p){
 let anchorCacheKey="";
 let anchorCacheVal={x:0,y:0};
 function zoomAnchor(){
-  const key=`${selectedSliceYear}|${cameraYawDeg}|${cameraPitchDeg}|${cylinderRollDeg}`;
+  const key=`${selectedSliceYear}|${cameraYawDeg}|${cameraPitchDeg}|${cylinderRollDeg}|${sceneScale}`;
   if(key===anchorCacheKey) return anchorCacheVal;
   const c=cameraTransform({x:(yearNormValue(selectedSliceYear)-0.5)*10.8,y:0,z:0});
   const depth=18+c.z;
   const persp=depth>2?18/depth:1;
-  const unit=95*persp;                 // the anchor's projected scale at viewZoom = 1
+  const unit=95*persp*sceneScale;
   anchorCacheKey=key;
   anchorCacheVal={x:c.x*unit,y:c.y*unit};
   return anchorCacheVal;
@@ -3244,7 +3273,7 @@ function projectWorld(p){
   // viewZoom is a REAL zoom: it changes projected scale. The previous control only
   // stretched the canvas element with CSS, which magnified pixels without ever
   // revealing more detail.
-  const scale=95*persp*viewZoom;
+  const scale=95*persp*viewZoom*sceneScale;
   const anchor=zoomAnchor();
   return {
     x:BASE_CANVAS_W/2+q.x*scale-anchor.x*(viewZoom-1)+panX,
@@ -3256,14 +3285,23 @@ function projectWorld(p){
 }
 
 function setCanvasViewportZoom(){
-  // Keep the full interaction surface visible when the surrounding controls fit
-  // in the viewport. Internal viewZoom still controls geographic detail; this is
-  // only a responsive CSS fit for the fixed-resolution drawing buffer.
   const box=canvas.parentElement;
-  const availableHeight=Math.max(360,window.innerHeight-box.getBoundingClientRect().top-24);
-  const availableWidth=Math.max(320,box.clientWidth-28);
-  canvas.style.width=Math.min(availableWidth,availableHeight*(BASE_CANVAS_W/BASE_CANVAS_H))+"px";
-  canvas.style.height="auto";
+  const phone=compact3D();
+  const availableWidth=Math.max(1,box.clientWidth-(phone?16:28));
+  if(phone){
+    // Draw labels in CSS pixels instead of shrinking 1400px-wide text to a phone.
+    BASE_CANVAS_W=availableWidth;
+    BASE_CANVAS_H=clamp(window.innerHeight*.48,260,440);
+    sceneScale=Math.min(BASE_CANVAS_W/1400,BASE_CANVAS_H/900);
+    canvasPixelRatio=Math.min(window.devicePixelRatio||1,3);
+    canvas.style.width=BASE_CANVAS_W+"px";
+    canvas.style.height=BASE_CANVAS_H+"px";
+  }else{
+    BASE_CANVAS_W=1400; BASE_CANVAS_H=900; sceneScale=1; canvasPixelRatio=1;
+    const availableHeight=Math.max(360,window.innerHeight-box.getBoundingClientRect().top-24);
+    canvas.style.width=Math.min(availableWidth,availableHeight*(1400/900))+"px";
+    canvas.style.height="auto";
+  }
 }
 
 // The map's edge, traced in projection coordinates: the two ±180 meridians and the two pole
@@ -3683,7 +3721,7 @@ function drawThreadIntersection(person,sliceYear){
   if(viewZoom>=1){
     ctx.fillStyle=person.color;
     ctx.font="12px Inter, sans-serif";
-    placeLabel(person.name,p.x+10,p.y-8,{font:ctx.font,fill:person.color});
+    placeLabel(fitText(person.name,compact3D()?24:100),p.x+10,p.y-8,{font:ctx.font,fill:person.color});
   }
   const evidenceRefs=[
     ...((person.birth&&person.birth.evidence_refs)||[]),
@@ -3826,8 +3864,9 @@ function drawSideCylinder(){
   cylinderHitRegions=[];
   labelBoxes=[];
 
-  canvas.width=BASE_CANVAS_W;
-  canvas.height=BASE_CANVAS_H;
+  canvas.width=Math.round(BASE_CANVAS_W*canvasPixelRatio);
+  canvas.height=Math.round(BASE_CANVAS_H*canvasPixelRatio);
+  ctx.setTransform(canvasPixelRatio,0,0,canvasPixelRatio,0,0);
 
   const bg=ctx.createLinearGradient(0,0,0,BASE_CANVAS_H);
   bg.addColorStop(0,"#fefefe");
@@ -3918,8 +3957,7 @@ function drawSideCylinder(){
 
   ctx.fillStyle="#4d5660";
   ctx.font="12px Inter, sans-serif";
-  ctx.fillText("past → present",BASE_CANVAS_W/2-42,BASE_CANVAS_H-44);
-  ctx.fillText("life-lines and geography use the same 3D coordinates; the selected plane is a real intersection",36,BASE_CANVAS_H-20);
+  ctx.fillText("past → present",BASE_CANVAS_W/2-42,BASE_CANVAS_H-20);
   updateSliceSummary();
 }
 
@@ -3941,7 +3979,15 @@ function updateSliceSummary(){
     `${label} · ${active.length} evidenced life ${active.length===1?"path":"paths"} cross this time plane`+
     `${names?": "+names:""}${more?` and ${more} more`:""}`+
     ` · dashed halo = candidate or unresolved identity`;
+  document.getElementById("slicePeople").innerHTML=active.map(({person,geo})=>
+    `<button type="button" data-slice-person="${escapeHtml(person.id)}">${escapeHtml(person.name)}<small>${escapeHtml(geo.place||"location being checked")}</small></button>`
+  ).join("");
 }
+
+document.getElementById("slicePeople").addEventListener("click",event=>{
+  const button=event.target.closest("[data-slice-person]");
+  if(button)showPersonDetail(button.dataset.slicePerson);
+});
 
 document.getElementById("sliceRange").addEventListener("input",e=>{
   selectedSliceYear=Number(e.target.value);
@@ -4002,76 +4048,132 @@ document.getElementById("view3dReset").addEventListener("click",()=>{
 });
 
 // ---------------------------------------------------------------------------
-// FH-FL-0020: Direct manipulation follows common 3D-viewer expectations:
-//   drag              orbit the whole model
-//   shift-drag        rotate geography within the selected time plane
-//   middle/alt-drag   pan
-//   wheel             zoom about the cursor
+// BEGIN 3D INPUT: pointer events support mouse, touch and pen with the same geometry.
 // ---------------------------------------------------------------------------
-let dragMode=null, dragX=0, dragY=0, dragMoved=0;
-canvas.addEventListener("mousedown",e=>{
+const active3dPointers=new Map();
+let dragMode=null, dragMoved=0, multi3dGesture=false, last3dGesture=null;
+let input3dRAF=0;
+
+function queue3dDraw(){
+  if(input3dRAF)return;
+  input3dRAF=requestAnimationFrame(()=>{input3dRAF=0;drawSideCylinder();});
+}
+
+function canvasPoint(clientX,clientY){
+  const rect=canvas.getBoundingClientRect();
+  return {x:(clientX-rect.left)*BASE_CANVAS_W/Math.max(1,rect.width),
+    y:(clientY-rect.top)*BASE_CANVAS_H/Math.max(1,rect.height)};
+}
+
+function pointerGesture(){
+  const points=[...active3dPointers.values()];
+  if(!points.length)return null;
+  if(points.length===1)return {x:points[0].x,y:points[0].y,distance:0};
+  return {x:(points[0].x+points[1].x)/2,y:(points[0].y+points[1].y)/2,
+    distance:Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y)};
+}
+
+function zoom3dAt(nextZoom,x,y){
+  const before=viewZoom;
+  viewZoom=clamp(nextZoom,.35,12);
+  const factor=viewZoom/before;
+  // Projection scales around the selected disc, not the top-left canvas corner.
+  const anchor=zoomAnchor();
+  const ox=BASE_CANVAS_W/2+anchor.x, oy=BASE_CANVAS_H/2+anchor.y;
+  panX=x-ox-(x-ox-panX)*factor;
+  panY=y-oy-(y-oy-panY)*factor;
+  document.getElementById("zoom3dRange").value=viewZoom;
+}
+
+function select3dAt(clientX,clientY,pointerType){
+  const p=canvasPoint(clientX,clientY);
+  const rect=canvas.getBoundingClientRect();
+  const fingerRadius=pointerType==="mouse"?0:22*BASE_CANVAS_W/Math.max(1,rect.width);
+  let best=null;
+  cylinderHitRegions.forEach(h=>{
+    const d=Math.hypot(p.x-h.x,p.y-h.y),priority=h.priority||0;
+    if(d<=Math.max(h.r,fingerRadius)&&(!best||priority>best.priority||(priority===best.priority&&d<best.d))){
+      best={d,priority,data:h.data};
+    }
+  });
+  if(best)showDetail(best.data);
+}
+
+canvas.addEventListener("pointerdown",e=>{
+  if(e.button!==0&&e.button!==1)return;
+  if(active3dPointers.size===0){dragMoved=0;multi3dGesture=false;}
   dragMode = (e.button===1||e.altKey) ? "pan" : (e.shiftKey ? "globe" : "camera");
-  dragX=e.clientX; dragY=e.clientY; dragMoved=0;
+  active3dPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(active3dPointers.size>1)multi3dGesture=true;
+  last3dGesture=pointerGesture();
+  canvas.setPointerCapture(e.pointerId);
   canvas.classList.add("dragging");
   e.preventDefault();
 });
-window.addEventListener("mousemove",e=>{
-  if(!dragMode) return;
-  const dx=e.clientX-dragX, dy=e.clientY-dragY;
-  dragX=e.clientX; dragY=e.clientY;
+
+canvas.addEventListener("pointermove",e=>{
+  if(!active3dPointers.has(e.pointerId)||!last3dGesture)return;
+  active3dPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const next=pointerGesture();
+  const dx=next.x-last3dGesture.x,dy=next.y-last3dGesture.y;
   dragMoved+=Math.abs(dx)+Math.abs(dy);
   const rect=canvas.getBoundingClientRect();
-  const k=BASE_CANVAS_W/Math.max(1,rect.width);   // screen px -> canvas px
-  if(dragMode==="globe"){
+  const k=BASE_CANVAS_W/Math.max(1,rect.width);
+  if(active3dPointers.size>=2){
+    const before=canvasPoint(last3dGesture.x,last3dGesture.y);
+    const after=canvasPoint(next.x,next.y);
+    if(last3dGesture.distance>2&&next.distance>2){
+      zoom3dAt(viewZoom*next.distance/last3dGesture.distance,before.x,before.y);
+    }
+    panX+=after.x-before.x; panY+=after.y-before.y;
+  }else if(dragMode==="globe"){
     mapCentreLon=((mapCentreLon - dx*0.18*k + 180)%360+360)%360-180;
     document.getElementById("spinRange").value=mapCentreLon;
   }else if(dragMode==="camera"){
-    cameraYawDeg=clamp(cameraYawDeg + dx*0.10*k,-180,180);
-    cameraPitchDeg=clamp(cameraPitchDeg + dy*0.10*k,-89,89);
+    const orbitScale=1400/Math.max(1,rect.width);
+    cameraYawDeg=clamp(cameraYawDeg + dx*0.10*orbitScale,-180,180);
+    cameraPitchDeg=clamp(cameraPitchDeg + dy*0.10*orbitScale,-89,89);
     document.getElementById("yawRange").value=cameraYawDeg;
     document.getElementById("pitchRange").value=cameraPitchDeg;
   }else{
     panX+=dx*k; panY+=dy*k;
   }
-  drawSideCylinder();
+  last3dGesture=next;
+  queue3dDraw();
+  e.preventDefault();
 });
-window.addEventListener("mouseup",()=>{ dragMode=null; canvas.classList.remove("dragging"); });
+
+function finish3dPointer(e,cancelled=false){
+  if(!active3dPointers.has(e.pointerId))return;
+  const previous=active3dPointers.get(e.pointerId);
+  const canTap=!cancelled&&!multi3dGesture&&active3dPointers.size===1&&dragMoved<=6
+    &&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=6&&e.button===0;
+  active3dPointers.delete(e.pointerId);
+  last3dGesture=pointerGesture();
+  if(!active3dPointers.size){dragMode=null;canvas.classList.remove("dragging");}
+  if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+  if(canTap)select3dAt(e.clientX,e.clientY,e.pointerType);
+}
+canvas.addEventListener("pointerup",e=>finish3dPointer(e));
+canvas.addEventListener("pointercancel",e=>finish3dPointer(e,true));
+canvas.addEventListener("lostpointercapture",e=>finish3dPointer(e,true));
+window.addEventListener("blur",()=>{
+  const ids=[...active3dPointers.keys()];
+  active3dPointers.clear();last3dGesture=null;dragMode=null;multi3dGesture=true;
+  canvas.classList.remove("dragging");
+  ids.forEach(id=>{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);});
+});
 window.addEventListener("resize",()=>{
   if(!document.getElementById("view3d").classList.contains("view-hidden"))drawSideCylinder();
 });
 
 canvas.addEventListener("wheel",e=>{
   e.preventDefault();
-  const rect=canvas.getBoundingClientRect();
-  const k=BASE_CANVAS_W/Math.max(1,rect.width);
-  const cx=(e.clientX-rect.left)*k, cy=(e.clientY-rect.top)*k;
-  const before=viewZoom;
-  viewZoom=clamp(viewZoom*(e.deltaY<0?1.12:1/1.12),0.35,12);
-  // Keep the point under the cursor fixed while zooming.
-  const f=viewZoom/before;
-  panX=cx-(cx-panX)*f;
-  panY=cy-(cy-panY)*f;
-  document.getElementById("zoom3dRange").value=viewZoom;
-  drawSideCylinder();
+  const p=canvasPoint(e.clientX,e.clientY);
+  zoom3dAt(viewZoom*(e.deltaY<0?1.12:1/1.12),p.x,p.y);
+  queue3dDraw();
 },{passive:false});
-
-canvas.addEventListener("click",e=>{
-  if(dragMoved>4){ dragMoved=0; return; }   // that was a drag, not a click
-  const rect=canvas.getBoundingClientRect();
-  const scaleX=canvas.width/rect.width;
-  const scaleY=canvas.height/rect.height;
-  const x=(e.clientX-rect.left)*scaleX;
-  const y=(e.clientY-rect.top)*scaleY;
-  let best=null;
-  cylinderHitRegions.forEach(h=>{
-    const d=Math.hypot(x-h.x,y-h.y);
-    const priority=h.priority||0;
-    if(d<=h.r&&(!best||priority>best.priority||(priority===best.priority&&d<best.d))){
-      best={d,priority,data:h.data};
-    }
-  });
-  if(best)showDetail(best.data);
-});
+// END 3D INPUT
 
 // 2D horizontal browsing synchronizes selected time.
 let scrollSyncRAF=0;
@@ -4096,6 +4198,10 @@ drawSideCylinder();
 
 function openInitialView(){
   const route=((location.pathname||"")+" "+(location.hash||"")).toLowerCase();
+  if((location.hash||"").toLowerCase()==="#3d"){
+    document.getElementById("show3d").click();
+    return;
+  }
   if(route.includes("kuni-san")){
     document.getElementById("showKuni").click();
     return;
