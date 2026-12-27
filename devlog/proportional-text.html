@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Change one character and the whole row moves | Riki Yanai</title>
+    <title>Proportional text in Saitamaar | Riki Yanai</title>
     <link rel="stylesheet" href="../index.css">
     <link rel="stylesheet" href="post.css">
 </head>
@@ -16,7 +16,7 @@
             <li><a href="https://github.com/rikiyanai">GitHub</a></li>
         </ul>
 
-<h1>Change one character and the whole row moves</h1>
+<h1>Proportional text in Saitamaar</h1>
 <p class="lede">Notes on Saitamaar, the font Japanese text art is typed in.</p>
 <p>In a terminal every character gets the same width. Saitamaar is proportional so every character has its own. At 16 px a dot takes 3 pixels and a full width slash takes 16. The next character starts where the last one ends. That distance is called the advance.</p>
 <p>Here are four characters and then another four.</p>
@@ -50,7 +50,7 @@
 <p>A long line in AA is many characters whose ends happen to touch. Sharing a grid doesn't mean they touch. I tested this in Unifont at 8 by 16. The box drawing bar meets the one under it with no gap. The normal | leaves 2 pixels open.</p>
 <p>So the ends of the ink matter as much as the shape of the character.</p>
 
-<h2>Why not just use a terminal</h2>
+<h2>Terminal layout limits</h2>
 <p>Terminal programs talk in rows and columns. The cursor, erasing and selection all use those addresses. If characters had their own widths then column 40 wouldn't mean anything. Wide Japanese characters still take whole cells.</p>
 <p>A browser, a canvas or a GPU can put each character at any pixel. That's why my shader draws there. The atlas can still store every character in a box of the same size as long as the real advance is stored with it.</p>
 

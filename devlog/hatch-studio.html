@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hatch Studio: draw it first, then type it | Riki Yanai</title>
+    <title>Hatch Studio | Riki Yanai</title>
     <link rel="stylesheet" href="../index.css">
     <link rel="stylesheet" href="post.css">
 </head>
@@ -16,9 +16,9 @@
             <li><a href="https://github.com/rikiyanai">GitHub</a></li>
         </ul>
 
-<h1>Hatch Studio: draw it first, then type it</h1>
+<h1>Hatch Studio</h1>
 <p class="lede">What I tried after <a href="https://rikiworld.com/isocontour-church/devlog.html">the first post</a>, from October 21. The words I use for drawing are <a href="drawing-words.html">here</a>.</p>
-<h2>Where the last post left off</h2>
+<h2>Since the last post</h2>
 <p>The iso-contour glided, but at character size it couldn't carry line art. The typist followed hand-picked lines, read closer to the AAHub text and crawled much less, but dense statues came out noisy and it typed a few frames a second. Glyph combinations, line economy, stroke continuation, dithering and negative space all still failed.</p>
 <figure class="box">
     <img src="img/typist.webp" alt="The typist's text beside the construction it was typed from">
@@ -34,7 +34,7 @@
 </figure>
 <p>I also tried choosing a whole round outline at once instead of row by row, and carrying original AAHub passages whole, with their neighbouring rows. Both kept parts of the picture for a while and lost others: a spelling that fits one side of a rim can make the row impossible on the other side, and a good passage still has to be chosen and placed next to everything else. I withdrew both. The lesson I kept: a gap where a shoulder is missing is not negative space.</p>
 
-<h2>Hatch Studio: draw it first, then type it</h2>
+<h2>How Hatch Studio works</h2>
 <p>An illustrator inking a statue doesn't trace edges; they hatch it, plane by plane, with strokes that follow the form. Hatch Studio is my attempt at that step: it lights a statue, draws it with cross-hatching like a pen drawing, and then turns that drawing into Saitamaar text. Every part of the drawing has a knob: the sun's direction, stroke angle and spacing, how dark an area must be before the first and second set of strokes appear, which kinds of lines are drawn.</p>
 <p>It came out of the statue turntables. By 23 October I was turning scanned statues, a veiled bust first, into rotating text, and the text came out in fragments. So that evening I started a live page instead, from Jaume Sánchez's open-source cross-hatching demo (spite/cross-hatching), which hatches with tonal art maps, and put the bust in it with a sun you can drag and a slider for everything. Within a few hours the texture hatching was gone: it bent and shrank with the surface. In its place came pen strokes of one width, then strokes that follow the form, then a second, third and fourth direction for darker tone, and contour lines taken from the mesh: outlines, edges where the surface turns away, folds.</p>
 <p>The next day I fed its lines to the glyph fitter. The lines read, but the runs came out fragmented and the tone never made it into the text. On 25 and 26 October it got its own Shift_JIS text view, with caps and rounds sized to each loop, and more models to practice on: a hand, a skull, a skeleton, and a cube, a cylinder and a sphere.</p>

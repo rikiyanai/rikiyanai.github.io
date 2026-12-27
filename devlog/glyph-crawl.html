@@ -38,11 +38,11 @@
 <h2>Pixels</h2>
 <p>If the text only moves by whole pixels it stays crisp but it steps. If it moves by fractions it's smooth but the edges of every character change a little each frame. Moving a whole run together keeps the spacing right. Snapping each character by itself breaks the spacing that the drawing depends on.</p>
 
-<h2>Obra Dinn had the same choice</h2>
+<h2>Dithering in Return of the Obra Dinn</h2>
 <p>Lucas Pope wrote about this while making <a href="https://forums.tigsource.com/index.php?topic=40832">Return of the Obra Dinn</a>. Dither dots stuck to the screen swim over the world when the camera moves. Dots stuck to the world follow it but they stretch and alias. He got to something he liked and says it took a few compromises.</p>
-<p>Characters are worse than dots because a dot has no spelling.</p>
+<p>Characters are harder to keep stable than dots because their sequence also matters.</p>
 
-<h2>What I'm building toward</h2>
+<h2>Planned renderer changes</h2>
 <ul>
 <li>Every edge keeps an ID while it's visible.</li>
 <li>Its characters stay until they stop fitting.</li>
