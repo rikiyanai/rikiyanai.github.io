@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatch Studio: draw it first, then type it | Riki Yanai</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+    <main class="post">
+        <ul class="directory">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Works</a></li>
+            <li><a href="../art.html">Art</a></li>
+            <li><a href="https://github.com/rikiyanai">GitHub</a></li>
+        </ul>
+
+<h1>Hatch Studio: draw it first, then type it</h1>
+<p class="lede">What I tried after <a href="https://rikiworld.com/isocontour-church/devlog.html">the first post</a>, from October 21. The words I use for drawing are <a href="drawing-words.html">here</a>.</p>
+<h2>Where the last post left off</h2>
+<p>The iso-contour glided, but at character size it couldn't carry line art. The typist followed hand-picked lines, read closer to the AAHub text and crawled much less, but dense statues came out noisy and it typed a few frames a second. Glyph combinations, line economy, stroke continuation, dithering and negative space all still failed.</p>
+<figure class="box">
+    <img src="img/typist.webp" alt="The typist's text beside the construction it was typed from">
+    <figcaption><span><b>Left</b>the typist's Saitamaar text, from the last post.</span><span><b>Right</b>the construction it was typed from.</span></figcaption>
+</figure>
+
+<h2>A sharper underdrawing, and the hand</h2>
+<p>The coarse field was too blurry to hold small forms, so I tried a full-resolution field as the drawing underneath. It keeps more of the form, but it still doesn't say which fold matters or which opening must stay clear.</p>
+<p>Then the hand. The index fingertip finally came out as a real cap, <code>/⌒ヽ</code>, in all four frames I sampled. Everything else failed. The sides of the fingers broke into scraps, the knuckles and the webs between fingers were never built, and the gap near the thumb filled with scenery from behind it. One good cap is not a hand.</p>
+<figure class="box">
+    <img src="img/hand.webp" alt="The hand checkpoint next to an AAHub hand">
+    <figcaption><span>The AAHub hand I was measuring against (aa[159]), then my drawing, then my text. 23 October.</span><span class="rel">Not accepted.</span></figcaption>
+</figure>
+<p>I also tried choosing a whole round outline at once instead of row by row, and carrying original AAHub passages whole, with their neighbouring rows. Both kept parts of the picture for a while and lost others: a spelling that fits one side of a rim can make the row impossible on the other side, and a good passage still has to be chosen and placed next to everything else. I withdrew both. The lesson I kept: a gap where a shoulder is missing is not negative space.</p>
+
+<h2>Hatch Studio: draw it first, then type it</h2>
+<p>An illustrator inking a statue doesn't trace edges; they hatch it, plane by plane, with strokes that follow the form. Hatch Studio is my attempt at that step: it lights a statue, draws it with cross-hatching like a pen drawing, and then turns that drawing into Saitamaar text. Every part of the drawing has a knob: the sun's direction, stroke angle and spacing, how dark an area must be before the first and second set of strokes appear, which kinds of lines are drawn.</p>
+<p>It came out of the statue turntables. By 23 October I was turning scanned statues, a veiled bust first, into rotating text, and the text came out in fragments. So that evening I started a live page instead, from Jaume Sánchez's open-source cross-hatching demo (spite/cross-hatching), which hatches with tonal art maps, and put the bust in it with a sun you can drag and a slider for everything. Within a few hours the texture hatching was gone: it bent and shrank with the surface. In its place came pen strokes of one width, then strokes that follow the form, then a second, third and fourth direction for darker tone, and contour lines taken from the mesh: outlines, edges where the surface turns away, folds.</p>
+<p>The next day I fed its lines to the glyph fitter. The lines read, but the runs came out fragmented and the tone never made it into the text. On 25 and 26 October it got its own Shift_JIS text view, with caps and rounds sized to each loop, and more models to practice on: a hand, a skull, a skeleton, and a cube, a cylinder and a sphere.</p>
+<figure class="box">
+    <div class="split" data-split><img src="img/head-pen.webp" alt="Cross-hatched drawing of the Thinker's head"><img class="left" src="img/head-text.webp" alt="The same head in Saitamaar text"><span class="line"></span><span class="tag l">text</span><span class="tag r">drawing</span></div>
+    <figcaption><span><b>Left</b>Hatch Studio's Saitamaar text of Rodin's Thinker.</span><span><b>Right</b>the cross-hatched drawing it was made from.</span><span class="rel">Left is made from right. Same frame, same camera.</span></figcaption>
+</figure>
+<p>The drawing on the right is the best underdrawing I've had. The text on the left is not. Every stroke is matched by itself, so the text breaks the hatching into stray dots and ticks, and the outline into short pieces. Some glyphs repeat everywhere: on the spheres the sides came out as stacks of <code>(</code> and <code>)</code>, where the AAHub references I keep in the morphology viewer use <code>! l</code>, <code>/ '</code> or <code>l l</code>. It is also slow. One frame of the tonemapping test scene took 112 seconds.</p>
+
+<h2>The same sphere from other sides</h2>
+<p>Statues are too hard to judge, so I went back to a sphere. Here a saved version keeps its cap, shoulders, flanks and return as the camera goes around it: the outline is built from whole parts and they survive. The marks inside change completely from view to view.</p>
+<figure class="box">
+    <div class="row"><div><small>view 0</small><img src="img/sphere-0.webp" alt="Sphere in text, view 0"></div><div><small>view 12</small><img src="img/sphere-12.webp" alt="Sphere in text, view 12"></div><div><small>view 24</small><img src="img/sphere-24.webp" alt="Sphere in text, view 24"></div><div><small>the drawing (view 0)</small><img src="img/sphere-pen.webp" alt="Cross-hatched sphere drawing"></div></div>
+    <figcaption><span>One Studio version of a medium sphere at three camera angles, and the hatched drawing of the first.</span></figcaption>
+</figure>
+<p>Another version drew 473 characters at the first angle and nothing at all at the second. No outline, no tone, an empty page.</p>
+<figure class="box">
+    <div class="row"><div><small>view 0</small><img src="img/blank-0.webp" alt="Sphere in text, view 0"></div><div><small>view 12</small><img src="img/blank-12.webp" alt="Empty page at view 12"></div></div>
+    <figcaption><span>A different version of the same sphere. The second angle is blank.</span></figcaption>
+</figure>
+
+<p><a href="../devlog.html">All devlogs</a> · <a href="../privacy.html">Privacy</a> · <a href="../sitemap.xml">Sitemap</a></p>
+    </main>
+<script>
+for (const s of document.querySelectorAll('[data-split]')) {
+	const set = x => { const r = s.getBoundingClientRect(); s.style.setProperty('--x', Math.min(100, Math.max(0, (x - r.left) / r.width * 100)) + '%'); };
+	let down = false;
+	s.addEventListener('pointerdown', e => { down = true; s.setPointerCapture(e.pointerId); set(e.clientX); });
+	s.addEventListener('pointermove', e => { if (down) set(e.clientX); });
+	s.addEventListener('pointerup', () => { down = false; });
+	s.tabIndex = 0; s.setAttribute('role', 'slider'); s.setAttribute('aria-label', 'Comparison: drag to move the red line');
+	s.addEventListener('keydown', e => { const v = parseFloat(getComputedStyle(s).getPropertyValue('--x')) || 50; if (e.key === 'ArrowLeft') s.style.setProperty('--x', Math.max(0, v - 5) + '%'); if (e.key === 'ArrowRight') s.style.setProperty('--x', Math.min(100, v + 5) + '%'); });
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research &amp; Projects | Riki Yanai</title>
+    <title>Works | Riki Yanai</title>
     <link rel="stylesheet" href="index.css">
     <style>
         .project-section {
@@ -66,16 +66,60 @@
             margin: 0;
             padding: 0;
         }
+        .social-links details {
+            margin-top: 1rem;
+            position: relative;
+        }
+        .social-links .sort {
+            position: absolute;
+            top: 0;
+            left: 5rem;
+            padding: 0 0.4rem;
+            border: 1px solid #999;
+            background: none;
+            font: inherit;
+            font-size: 0.85rem;
+            color: #444;
+            cursor: pointer;
+        }
+        .social-links ul[hidden] {
+            display: none !important;
+        }
+        .social-links summary {
+            cursor: pointer;
+        }
+        .social-links ul.recent {
+            display: block;
+            margin: 0.75rem 0 0 1.1rem;
+        }
+        .social-links .recent li {
+            margin-bottom: 0.6rem;
+        }
+        .social-links ul.recent-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .social-links details p {
+            margin: 0.5rem 0 0 1.1rem;
+        }
+        .recent-videos iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            background: #ddd;
+            margin-bottom: 0.4rem;
+        }
     </style>
 </head>
 <body>
     <main>
         <ul class="directory">
             <li><a href="index.html">Home</a></li>
-            <li><a href="resume.pdf">CV</a></li>
+            <li class="active-item">Works</li>
             <li><a href="art.html">Art</a></li>
             <li><a href="https://github.com/rikiyanai">GitHub</a></li>
-            <li class="active-item">Research / Projects</li>
         </ul>
 
         <div class="social-links" aria-labelledby="social-links-heading">
@@ -85,26 +129,93 @@
                 <li><a href="https://aahub.org/profile/legumeboi">AAHub (legumeboi)</a></li>
                 <li><a href="https://www.youtube.com/@legumeboi">YouTube (@legumeboi)</a></li>
             </ul>
+            <details>
+                <summary>Posts</summary>
+                <button type="button" class="sort">sort by: newest → oldest</button>
+                <ul class="recent">
+                    <li><a href="devlog/whole-parts.html">Why the characters don't hug the form</a></li>
+                    <li><a href="devlog/hatch-studio.html">Hatch Studio: draw it first, then type it</a></li>
+                    <li><a href="devlog/drawing-words.html">Drawing words I use for ASCII art</a></li>
+                </ul>
+                <ul class="recent" hidden>
+                    <li><a href="https://rikiworld.com/isocontour-church/devlog.html">Trying to Make a Structural ASCII Shader</a></li>
+                    <li><a href="devlog/proportional-text.html">Change one character and the whole row moves</a></li>
+                    <li><a href="devlog/glyph-crawl.html">Why text shimmers when the camera moves</a></li>
+                </ul>
+                <p><a href="devlog.html">Show All</a></p>
+            </details>
+            <details>
+                <summary>Videos</summary>
+                <button type="button" class="sort">sort by: newest → oldest</button>
+                <ul class="recent recent-videos">
+                    <li>
+                        <iframe src="https://www.youtube-nocookie.com/embed/OrEt2npwIv0" title="What Changed in Sept" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <a href="https://www.youtube.com/watch?v=OrEt2npwIv0">What Changed in Sept</a>
+                    </li>
+                    <li>
+                        <iframe src="https://www.youtube-nocookie.com/embed/fk_4ys9_AwQ" title="Texel splatting latest state, failing" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <a href="https://www.youtube.com/watch?v=fk_4ys9_AwQ">Texel splatting latest state, failing</a>
+                    </li>
+                    <li>
+                        <iframe src="https://www.youtube-nocookie.com/embed/Q128-gWN17c" title="New Visuals, TUI launcher, and Current Shimmer Diagnostic" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <a href="https://www.youtube.com/watch?v=Q128-gWN17c">New Visuals, TUI launcher, and Current Shimmer Diagnostic</a>
+                    </li>
+                </ul>
+                <ul class="recent recent-videos" hidden>
+                    <li>
+                        <iframe src="https://www.youtube-nocookie.com/embed/tGbZAWvEwmA" title="Compositor Issues" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <a href="https://www.youtube.com/watch?v=tGbZAWvEwmA">Compositor Issues</a>
+                    </li>
+                    <li>
+                        <iframe src="https://www.youtube-nocookie.com/embed/2rqpNV76qLw" title="Perspective mode devlog #2: Still Failing" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <a href="https://www.youtube.com/watch?v=2rqpNV76qLw">Perspective mode devlog #2: Still Failing</a>
+                    </li>
+                    <li>
+                        <iframe src="https://www.youtube-nocookie.com/embed/WG0NayBKJlw" title="Devlog 3: GHOST MESH STILL FAILING" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <a href="https://www.youtube.com/watch?v=WG0NayBKJlw">Devlog 3: GHOST MESH STILL FAILING</a>
+                    </li>
+                </ul>
+                <p><a href="devlog.html#videos-heading">Show All</a></p>
+            </details>
         </div>
 
         <section class="project-section" aria-labelledby="ascii-projects-heading">
             <h2 id="ascii-projects-heading">ASCII Art</h2>
-            <article class="latest-devlog" data-publication-status="verified">
-                <p class="project-status">Latest devlog · <time datetime="2026-10-21">October 21, 2026</time></p>
-                <h3><a href="https://rikiworld.com/isocontour-church/devlog.html">Trying to Make a Structural ASCII Shader</a></h3>
-                <p class="project-description">A live devlog of my attempts at a temporally coherent, structure based ASCII art shader that fixes glyph crawl, running on Shallot.</p>
-            </article>
             <ul class="project-list">
+                <li>
+                    <a class="project-title" href="https://rikiworld.com/SHALLOT-ASCII-SHADER/">Shallot ASCII Shader</a>
+                    <p class="project-description">My ASCII shader in the browser, built on Dylan Ebert's Shallot engine.</p>
+                </li>
                 <li>
                     <a class="project-title" href="https://rikiworld.com/xpedit">XPEDIT</a>
                     <p class="project-description">REXPaint in the browser with custom sprite sheet slicing.</p>
                 </li>
                 <li>
-                    <a class="project-title" href="https://github.com/rikiyanai/AsciickerY92-CP437-runtime">Asciicker Y92 CP437 Runtime</a>
-                    <p class="project-description">My modded fork of Gumix's Asciicker engine, with native terminal and browser/WebAssembly clients.</p>
+                    <a class="project-title" href="https://rikiworld.com/AsciickerY92-CP437-runtime/">Asciicker Y92 CP437 Runtime</a>
+                    <p class="project-description">My modded fork of Gumix's Asciicker engine, playable alone in the browser.</p>
                 </li>
                 <li>
-                    <a class="project-title" href="https://github.com/rikiyanai/unicode-glyph-morphology-explorer">Unicode Glyph Morphology Explorer</a>
+                    <a class="project-title" href="https://rikiworld.com/asciicker-rust-port/">Asciicker Rust Port</a>
+                    <p class="project-description">The same game rebuilt in Rust, playable alone in the browser.</p>
+                </li>
+                <li>
+                    <a class="project-title" href="https://rikiworld.com/asciicker-godot-port/">Asciicker Godot Port</a>
+                    <p class="project-description">Asciicker rebuilt in Godot, playable alone in the browser.</p>
+                </li>
+                <li>
+                    <a class="project-title" href="https://rikiworld.com/DylanEbert-texel-splatting-demo-godot-port/">Dylan Ebert Texel Splatting Demo Godot Port</a>
+                    <p class="project-description">Standalone Godot RenderingDevice port of Dylan Ebert's texel splatting demo.</p>
+                </li>
+                <li>
+                    <a class="project-title" href="https://rikiworld.com/lateletter/">LateLetter</a>
+                    <p class="project-description">Letters for loved ones to open after you're gone, in an ASCII garden.</p>
+                </li>
+                <li>
+                    <a class="project-title" href="https://rikiworld.com/refrog-app/">Refrog</a>
+                    <p class="project-description">An ASCII frog that reminds you that you will die, with quotes and a journal.</p>
+                </li>
+                <li>
+                    <a class="project-title" href="https://rikiworld.com/unicode-glyph-morphology-explorer/">Unicode Glyph Morphology Explorer</a>
                     <p class="project-description">A browser for Unicode glyph shapes and families, with pinned font provenance.</p>
                 </li>
                 <li>
@@ -112,15 +223,11 @@
                     <p class="project-description">Experimental reproduction of Xu, Zhang and Wong's structure based ASCII art method, alongside eight direction walking figure studies.</p>
                 </li>
                 <li>
-                    <a class="project-title" href="https://github.com/rikiyanai/screenshot-of-ascii-art-to-txt-converter">Screenshot of ASCII Art to TXT Converter</a>
+                    <a class="project-title" href="https://rikiworld.com/screenshot-of-ascii-art-to-txt-converter/">Screenshot of ASCII Art to TXT Converter</a>
                     <p class="project-description">Experimental decoders for recovering editable character art from screenshots, with fixed grid and proportional font approaches.</p>
                 </li>
                 <li>
-                    <a class="project-title" href="https://github.com/rikiyanai/DylanEbert-texel-splatting-demo-godot-port">Dylan Ebert Texel Splatting Demo Godot Port</a>
-                    <p class="project-description">Standalone Godot RenderingDevice port of Dylan Ebert's texel splatting demo.</p>
-                </li>
-                <li>
-                    <a class="project-title" href="https://github.com/rikiyanai/daily-neovim-ascii-art-tutor">Neovim ASCII Art Tutor</a>
+                    <a class="project-title" href="https://rikiworld.com/daily-neovim-ascii-art-tutor/">Neovim ASCII Art Tutor</a>
                     <p class="project-description">Neovim practice through ASCII art authoring exercises and editing drills.</p>
                 </li>
                 <li>
@@ -168,22 +275,10 @@
                 <p class="project-description">An artisanal beverage startup based in Washington, D.C.</p>
             </li>
             <li>
-                <a class="project-title" href="https://rikiworld.com/lateletter/">
-                    rikiworld.com/lateletter/
-                </a>
-                <p class="project-description">Schedule messages for loved ones to receive after you're gone; the full terminal app is available on GitHub.</p>
-            </li>
-            <li>
                 <a class="project-title" href="https://rikiworld.com/drawloom/">
                     rikiworld.com/drawloom/
                 </a>
                 <p class="project-description">A browser based portrait study tool with Loomis construction, anatomy, proportion, value, and shape overlays.</p>
-            </li>
-            <li>
-                <a class="project-title" href="https://rikiworld.com/refrog-app/">
-                    Refrog
-                </a>
-                <p class="project-description">A small app prototype and web experiment.</p>
             </li>
             <li>
                 <a class="project-title" href="https://github.com/rikiyanai/Terminotes">
@@ -193,6 +288,17 @@
             </li>
             </ul>
         </section>
+
+        <p><a href="privacy.html">Privacy</a> · <a href="sitemap.xml">Sitemap</a></p>
     </main>
+    <script>
+        for (const box of document.querySelectorAll('.sort')) {
+            box.addEventListener('click', () => {
+                const lists = box.parentElement.querySelectorAll('ul');
+                for (const list of lists) list.hidden = !list.hidden;
+                box.textContent = lists[0].hidden ? 'sort by: oldest → newest' : 'sort by: newest → oldest';
+            });
+        }
+    </script>
 </body>
 </html>

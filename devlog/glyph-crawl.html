@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why text shimmers when the camera moves | Riki Yanai</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+    <main class="post">
+        <ul class="directory">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Works</a></li>
+            <li><a href="../art.html">Art</a></li>
+            <li><a href="https://github.com/rikiyanai">GitHub</a></li>
+        </ul>
+
+<h1>Why text shimmers when the camera moves</h1>
+<p class="lede">I kept calling everything shimmer. It's at least four different problems.</p>
+<p>Shimmer is brightness flickering while things move. Glyph crawl is when the strokes made of characters drift or get rebuilt and stop following the thing they draw. You can have both at once. This is from my Godot version in September, still failing.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/fk_4ys9_AwQ" title="3D Godot Ascii shader status log: texel splatting latest state, failing" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+<h2>The four problems</h2>
+<table>
+<tr><th>Problem</th><th>What you see</th><th>How to check</th></tr>
+<tr><td>Layout</td><td>Spacing changes or the row reflows</td><td>Freeze the font, size and text</td></tr>
+<tr><td>Character choice</td><td>The same edge keeps getting a new character</td><td>Freeze the choice</td></tr>
+<tr><td>Tracking</td><td>Marks jump or leave trails</td><td>Look at the IDs, the depth and what just came into view</td></tr>
+<tr><td>Pixels</td><td>Edges flicker on tiny movements</td><td>Freeze the text and move it by fractions of a pixel</td></tr>
+</table>
+<p>I like this list because each one can be frozen by itself. If freezing the choice stops the flicker then a smoother rasterizer was never going to fix it.</p>
+
+<h2>Character choice</h2>
+<p>A renderer that starts over every frame will flip between ( and | on an edge that barely moved. The usual fix is to remember the last character and keep it while it still fits. For that the edge needs an identity that lasts between frames. Then you have to decide when to forget it. A camera cut, a resize or something passing in front should all clear the memory. If they don't you get ghosts.</p>
+<p>In a <a href="proportional-text.html">proportional font</a> one new character also moves the rest of the row. So the row has to be cut into short runs that each hold their own place.</p>
+
+<h2>Pixels</h2>
+<p>If the text only moves by whole pixels it stays crisp but it steps. If it moves by fractions it's smooth but the edges of every character change a little each frame. Moving a whole run together keeps the spacing right. Snapping each character by itself breaks the spacing that the drawing depends on.</p>
+
+<h2>Obra Dinn had the same choice</h2>
+<p>Lucas Pope wrote about this while making <a href="https://forums.tigsource.com/index.php?topic=40832">Return of the Obra Dinn</a>. Dither dots stuck to the screen swim over the world when the camera moves. Dots stuck to the world follow it but they stretch and alias. He got to something he liked and says it took a few compromises.</p>
+<p>Characters are worse than dots because a dot has no spelling.</p>
+
+<h2>What I'm building toward</h2>
+<ul>
+<li>Every edge keeps an ID while it's visible.</li>
+<li>Its characters stay until they stop fitting.</li>
+<li>Neighbors get picked together so their ends still meet.</li>
+<li>Each run has its own place so a change stays local.</li>
+<li>Pixel snapping happens last and to the whole run.</li>
+</ul>
+<p>This is a plan. My renderer doesn't do all of it yet. I also don't think zero shimmer is possible in perspective because new things keep coming into view.</p>
+
+<p><a href="../devlog.html">All devlogs</a> · <a href="../privacy.html">Privacy</a> · <a href="../sitemap.xml">Sitemap</a></p>
+    </main>
+
+</body>
+</html>

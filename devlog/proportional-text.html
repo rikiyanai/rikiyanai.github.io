@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change one character and the whole row moves | Riki Yanai</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+    <main class="post">
+        <ul class="directory">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Works</a></li>
+            <li><a href="../art.html">Art</a></li>
+            <li><a href="https://github.com/rikiyanai">GitHub</a></li>
+        </ul>
+
+<h1>Change one character and the whole row moves</h1>
+<p class="lede">Notes on Saitamaar, the font Japanese text art is typed in.</p>
+<p>In a terminal every character gets the same width. Saitamaar is proportional so every character has its own. At 16 px a dot takes 3 pixels and a full width slash takes 16. The next character starts where the last one ends. That distance is called the advance.</p>
+<p>Here are four characters and then another four.</p>
+<div class="demo"><span class="aa">iiii</span><small>4 characters, 12 px</small><span class="aa">WWWW</span><small>4 characters, 48 px</small></div>
+<table>
+<tr><th>Character</th><th>Advance at 16 px</th></tr>
+<tr><td>i</td><td>3 px</td></tr>
+<tr><td>.</td><td>3 px</td></tr>
+<tr><td>|</td><td>4 px</td></tr>
+<tr><td>space</td><td>5 px</td></tr>
+<tr><td>g</td><td>7 px</td></tr>
+<tr><td>/</td><td>8 px</td></tr>
+<tr><td>full width space</td><td>11 px</td></tr>
+<tr><td>W</td><td>12 px</td></tr>
+<tr><td>／</td><td>16 px</td></tr>
+</table>
+
+<h2>One swap</h2>
+<p>Swap the second i for a W and everything after it slides 9 pixels right. The other characters didn't change but the drawing did. An edge that lined up with the row above it is now broken.</p>
+<div class="demo"><span class="aa">iiii</span><small>starts at 0, 3, 6, 9</small><span class="aa">iWii</span><small>starts at 0, 3, 15, 18</small></div>
+<p>This is my main problem with a renderer. It can't pick the best character for each spot by itself because each pick moves the rest of the row.</p>
+
+<h2>Spaces are part of the drawing</h2>
+<p>A space has no ink but it still moves the next character. AA artists use the 5 px space and the 11 px full width space to place a line. Lose the spaces and the drawing is gone even with every visible character still there.</p>
+<p>Saitamaar has no kerning table. The widths come from the characters alone. To show a piece the way it was typed you need the same font, the same size, the same spaces and the same row height. If the font is missing it should fail where you can see it. A silent fallback font wrecks the art.</p>
+
+<h2>Widths change but rows don't</h2>
+<p>The ink height changes too. At 16 px a dot is 1 px tall, g is 9, i is 11 and | is 16. The rows stay the same distance apart. That steady row is what lets a stroke in one row meet the stroke under it.</p>
+
+<h2>Joins</h2>
+<p>A long line in AA is many characters whose ends happen to touch. Sharing a grid doesn't mean they touch. I tested this in Unifont at 8 by 16. The box drawing bar meets the one under it with no gap. The normal | leaves 2 pixels open.</p>
+<p>So the ends of the ink matter as much as the shape of the character.</p>
+
+<h2>Why not just use a terminal</h2>
+<p>Terminal programs talk in rows and columns. The cursor, erasing and selection all use those addresses. If characters had their own widths then column 40 wouldn't mean anything. Wide Japanese characters still take whole cells.</p>
+<p>A browser, a canvas or a GPU can put each character at any pixel. That's why my shader draws there. The atlas can still store every character in a box of the same size as long as the real advance is stored with it.</p>
+
+<p>Next: <a href="glyph-crawl.html">why text shimmers when the camera moves</a>.</p>
+
+<h2>Font</h2>
+<p><a href="https://github.com/asciiart-development/SaitamaarFont">Saitamaar</a>, under the <a href="Saitamaar-OFL.txt">SIL Open Font License</a>.</p>
+
+<p><a href="../devlog.html">All devlogs</a> · <a href="../privacy.html">Privacy</a> · <a href="../sitemap.xml">Sitemap</a></p>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing words I use for ASCII art | Riki Yanai</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+    <main class="post">
+        <ul class="directory">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Works</a></li>
+            <li><a href="../art.html">Art</a></li>
+            <li><a href="https://github.com/rikiyanai">GitHub</a></li>
+        </ul>
+
+<h1>Drawing words I use for ASCII art</h1>
+<p class="lede">Most come from drawing classes. A few are about the text itself. They connect, so I made a map of them.</p>
+
+<style>
+/* Definitions concept map, embedded in the devlog. Every rule is scoped to .defmap. */
+.defmap { --dm-sheet: #ffffff; --dm-ink: #1b1d1c; --dm-ink2: #545a57; --dm-rule: #d5d9d6; --dm-chip: #eceeec; --dm-shade: rgba(20, 24, 22, .07);
+	--dm-hi: #be1a33; --dm-link: #0a6fc0; --dm-term: #6a4fd8; --dm-edge: #8a8f8c; --dm-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --dm-display: "Newsreader", Georgia, serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .defmap { --dm-sheet: #1b1f1d; --dm-ink: #e9ecea; --dm-ink2: #a4aca8; --dm-rule: #323835; --dm-chip: #262b29; --dm-shade: rgba(0, 0, 0, .35); --dm-hi: #ff5a6e; --dm-link: #4fb2ff; --dm-term: #a893ff; --dm-edge: #6f7673; } }
+:root[data-theme="dark"] .defmap { --dm-sheet: #1b1f1d; --dm-ink: #e9ecea; --dm-ink2: #a4aca8; --dm-rule: #323835; --dm-chip: #262b29; --dm-shade: rgba(0, 0, 0, .35); --dm-hi: #ff5a6e; --dm-link: #4fb2ff; --dm-term: #a893ff; --dm-edge: #6f7673; }
+.defmap { font: 15px/1.5 var(--dm-body); color: var(--dm-ink); }
+.defmap .dm-scroller { width: min(1250px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); overflow-x: auto; background: var(--dm-sheet); border: 2px solid var(--rule, #111); padding: 20px; }
+.defmap .dm-canvas { position: relative; }
+.defmap svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.defmap .dm-node { position: absolute; width: 200px; height: 92px; display: grid; grid-template-columns: 78px 1fr; background: var(--dm-sheet); border: 1px solid var(--dm-rule); border-left: 5px solid var(--dm-term); border-radius: 10px; overflow: hidden; cursor: pointer; box-shadow: 0 1px 5px var(--dm-shade); }
+.defmap .dm-node:hover, .defmap .dm-node.lit { border-color: var(--dm-term); box-shadow: 0 2px 12px var(--dm-shade); }
+.defmap .dm-node:focus-visible { outline: 2px solid var(--dm-hi); outline-offset: 2px; }
+.defmap .dm-node .th { background: #fff; overflow: hidden; border-right: 1px solid var(--dm-rule); position: relative; }
+.defmap .dm-node .th img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+.defmap .dm-node .tx { padding: 8px 10px; display: grid; align-content: center; gap: 2px; min-width: 0; }
+.defmap .dm-node b { font: 600 14.5px/1.2 var(--dm-body); }
+.defmap .dm-node span { font: 12px/1.35 var(--dm-body); color: var(--dm-ink2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.defmap .dm-knob { position: absolute; left: 4px; bottom: 4px; font: 600 9.5px/1 ui-monospace, monospace; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--dm-hi); padding: 3px 5px; border-radius: 4px; }
+.defmap .dm-test { position: absolute; height: 92px; background: var(--dm-ink); color: var(--dm-sheet); border-radius: 12px; padding: 12px 16px; display: grid; align-content: center; gap: 4px; }
+.defmap .dm-test b { font: 600 17px/1.2 var(--dm-body); }
+.defmap .dm-test span { font-size: 13px; opacity: .85; line-height: 1.35; }
+.defmap .dm-label { position: absolute; transform: translate(-50%, -50%); font: 500 11.5px/1.25 var(--dm-body); color: var(--dm-ink2); background: var(--dm-sheet); border: 1px solid var(--dm-rule); border-radius: 6px; padding: 2px 6px; max-width: 170px; text-align: center; pointer-events: none; }
+.defmap .dm-label.lit { color: var(--dm-ink); border-color: var(--dm-term); }
+.defmap .dm-legend { font-size: 13px; color: var(--dm-ink2); margin-top: 8px; }
+.defmap .dm-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(680px, 100%); background: var(--dm-sheet); border-left: 1px solid var(--dm-rule); box-shadow: -10px 0 40px var(--dm-shade); overflow-y: auto; z-index: 10; }
+.defmap .dm-drawer .in { padding-inline: 20px; padding-block: 16px 40px; display: grid; gap: 16px; }
+.defmap .dh { display: flex; gap: 12px; align-items: start; justify-content: space-between; }
+.defmap .dh h3 { font: 600 30px/1.05 var(--dm-display); margin: 4px 0 0; text-wrap: balance; }
+.defmap .def { font: 400 19px/1.45 var(--dm-display); margin: 0; }
+.defmap .why { margin: 0; font-size: 15px; }
+.defmap .note { font-size: 13px; color: var(--dm-ink2); margin: 0; }
+.defmap .plate { border: 1px solid var(--dm-rule); border-radius: 8px; overflow: hidden; background: #fff; }
+.defmap .plate img { display: block; width: 100%; max-height: 66vh; object-fit: contain; background: #fff; }
+.defmap .plate .cap { padding: 9px 11px; font-size: 13px; color: var(--dm-ink2); background: var(--dm-sheet); border-top: 1px solid var(--dm-rule); }
+.defmap .plate .tabs { display: flex; gap: 4px; padding: 8px; background: var(--dm-chip); border-top: 1px solid var(--dm-rule); flex-wrap: wrap; }
+.defmap button { font: 500 13px/1 var(--dm-body); color: var(--dm-ink); background: var(--dm-chip); border: 1px solid var(--dm-rule); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.defmap button:hover { border-color: var(--dm-ink2); }
+.defmap button:disabled { opacity: .4; cursor: default; }
+.defmap .plate .tabs button[aria-pressed="true"] { background: var(--dm-ink); color: var(--dm-sheet); border-color: var(--dm-ink); }
+.defmap h4 { font: 500 11px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--dm-ink2); margin: 0 0 8px; }
+.defmap .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.defmap .controls figure { margin: 0; border: 1px solid var(--dm-rule); border-radius: 8px; overflow: hidden; background: #2b2b2b; }
+.defmap .controls img { display: block; width: 100%; }
+.defmap .controls figcaption { background: var(--dm-sheet); font: 13px/1.4 var(--dm-body); padding: 7px 9px; color: var(--dm-ink2); }
+.defmap .controls figcaption b { color: var(--dm-ink); font-family: ui-monospace, monospace; font-weight: 500; display: block; }
+.defmap .rels { display: grid; gap: 6px; }
+.defmap .rels button { text-align: left; border-radius: 8px; line-height: 1.35; padding: 8px 10px; }
+.defmap .rels button i { font-style: normal; color: var(--dm-ink2); }
+.defmap .nav { display: flex; justify-content: space-between; gap: 8px; }
+.defmap a { color: var(--dm-link); }
+</style>
+<div class="defmap" id="defmap">
+	<div class="dm-scroller"><div class="dm-canvas" id="dm-canvas"></div></div>
+	<p class="dm-legend">Each box is a word I use and the lines say how the words relate. Click a word for what it means, a picture that marks it (public-domain drawing lessons first, then Hatch Studio), and the Studio control that changes it, marked <b style="color:var(--dm-hi)">KNOB</b>.</p>
+	<aside class="dm-drawer" id="dm-drawer" hidden aria-label="Definition"><div class="in" id="dm-detail"></div></aside>
+</div>
+<script>
+(() => {
+const IMG = 'map/';
+const C = label => 'control-' + label.replace(/[^A-Za-z0-9]/g, '-').replace(/^-+|-+$/g, '').toLowerCase() + '.webp';
+const P = 'https://www.proko.com/course-lesson/', CM = 'https://commons.wikimedia.org/wiki/File:';
+const SRC = {
+	bridgman3: ['Bridgman, Constructive Anatomy (1920)', CM + 'Constructive_anatomy_(1920)_(20495977118).jpg'],
+	bridgman12: ['Bridgman, Constructive Anatomy (1920)', CM + 'Constructive_anatomy_(1920)_(20495757180).jpg'],
+	durer: ['Dürer, Melencolia I (1514)', CM + 'Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_(427760).jpg'],
+	vTorso: ['Vanderpoel, charcoal torso “showing wedge formation”', CM + 'Charcoal_Drawing_of_Male_Torse,_Showing_Wedge_Formation,_Vanderpoel.jpg'],
+	vHead: ['Vanderpoel, charcoal head on toned paper', CM + 'Charcoal_Drawing_of_Young_Girl_on_Toned_Paper,_Vanderpoel.jpg'],
+	vKneel: ['Vanderpoel, study for “The Vintage Festival” 4', CM + 'Charcoal_Drawing_for_Mural_Painting,_%22The_Vintage_Festival%22_4,_Vanderpoel.jpg'],
+	vSeat: ['Vanderpoel, study for “The Vintage Festival” 3', CM + 'Charcoal_Drawing_for_Mural_Painting,_%22The_Vintage_Festival%22_3,_Vanderpoel.jpg'],
+	vLine: ['Vanderpoel, The Human Figure (1907), plate 141', CM + 'Human_Figure_141,_Vanderpoel.jpg'],
+	hokusai: ['Hokusai, Manga vol. 1', CM + 'Hokusai_Manga_01.jpg'],
+	mellan: ['Mellan, The Sudarium of Saint Veronica (1649), NGA', CM + 'Claude_Mellan,_The_Sudarium_of_Saint_Veronica,_1649,_NGA_9076.jpg'],
+};
+const T = [
+ { id: 'advance', sec: 'start', t: 'The proportional text page', img: 'advance', rel: ['continuation'],
+   def: 'AAHub pictures are typed in a proportional font: every character has its own width, from 3 pixels for a dot to 16 for a full-width character, and rows are a fixed height. A character can only sit where the widths before it add up to.',
+   why: 'That is why a picture can’t just be sampled into a grid: changing one character moves everything after it on the row.',
+   tabs: [['Character widths', 'advance', 'Each character boxed at its width: blue narrow, magenta wide. Narrowest 3 px (. , ; : \' l); widest single words 27 px (＿ノ).'], ['Rows', 'row-pitch', 'Alternate text rows tinted: Saitamaar 16 px on 17-pixel rows.']],
+   ctl: [['text scale', 'Size of the text page against the statue: more or fewer rows over the same form.']],
+   learn: ['AAしょくにん, tutorial 01', 'https://ccblassty.blog.fc2.com/blog-entry-5.html'] },
+ { id: 'construction', sec: 's1', t: 'Construction', img: 'pd-construction', rel: ['roles', 'plane', 'negative'],
+   def: 'Building a complicated subject from simple solids first, a ball for the head, an egg or block for the ribcage, a block for the pelvis, cylinders for the limbs, and drawing the surface over them.',
+   why: 'The 23 October hand had a good fingertip but no built knuckles or finger webs, so its sides broke apart. The 5 November diagnosis says the same at every scale.',
+   tabs: [['Bridgman: the figure as blocks', 'pd-construction', 'Bridgman builds the figure and the twisting torso from stacked blocks. Magenta: the block drawings (boxes placed by eye).', 'bridgman12'], ['On the David', 'construction-david', 'The same idea on Studio’s David, frame 0. Solids placed by eye over the render.'], ['Plain render', 'standing-pen', 'David without the solids.']],
+   ctl: [['scaffold: centre line + brow line', 'The nearest Studio control: it shows a centre line and a brow line. It does not build solids, and nothing reads it.']],
+   learn: ['Proko: Structure basics', P + 'structure-basics-making-things-look-3d/'] },
+ { id: 'roles', sec: 's1', t: 'Cap, shoulder, flank, return', img: 'roles', rel: ['construction', 'continuation', 'silhouette'],
+   def: 'The parts of a round outline in AAHub art. The cap is the top run (＿＿＿ ⌒), the shoulders turn it down (／ ＼), the flanks are its sides ({ | ）) and the return closes it at the bottom (｀ｰ-､_ ⌒￣). AA authors write each part as one whole run sized to the form.',
+   why: 'The hand got one cap right (/⌒ヽ) while its flanks fell apart. The plan at the end is to build every round form from these parts.',
+   tabs: [['Parts of one sphere', 'roles', 'Saved Studio sphere (v76preflight, medium, view 0). Outline characters coloured by part: 5 cap, 18 shoulder, 14 flank, 7 return. Parts assigned by row and character.'], ['Three angles', 'roles-views', 'The same parts at source views 0, 12 and 24.']],
+   ctl: [], noCtl: 'No Studio control: the parts come from the construction study, not from a knob.',
+   learn: ['AAしょくにん, tutorial 01', 'https://ccblassty.blog.fc2.com/blog-entry-5.html'] },
+ { id: 'plane', sec: 's1', t: 'Plane', img: 'pd-plane', rel: ['form', 'value', 'construction'],
+   def: 'A flat facet you imagine on a curved surface, like the front and the side of a head. Artists simplify a form into a few planes so light and shade can be placed plane by plane.',
+   why: 'Where two planes meet, the drawing should change, the lit plane stays paper, the shadow plane gets tone, and in text that change is made only by which characters are chosen.',
+   tabs: [['Bridgman: planes of the head', 'pd-plane', 'Bridgman blocks the head into planes. Magenta: the front plane of the forehead. Blue: the side plane. Filled inside Bridgman’s own lines from one seed each.', 'bridgman3'], ['On the Thinker', 'plane', 'Studio’s Thinker. Magenta: the front plane of the cheek. Blue: the side plane of the head, 80° away, found from the surface direction.'], ['Cheek in characters', 'plane-text', 'The lit cheek gets 2 characters: it is left as paper.'], ['Side plane in characters', 'plane-side-text', 'The shadowed side plane gets 45 characters, mostly dots and ticks.']],
+   ctl: [['azimuth', 'Moves the sun around the statue: which plane is lit changes.'], ['elevation', 'Raises or lowers the sun.']],
+   learn: ['Proko: Planes of light and shadow', P + 'elements-of-light-and-shadow/'] },
+ { id: 'form', sec: 's1', t: 'Form', img: 'pd-form', rel: ['plane', 'value', 'cross-contour'],
+   def: 'The sense that a thing is a solid with volume, not a flat shape. A drawing shows it by how light and lines wrap around the surface.',
+   why: 'The statues read as solid only where tone changes as the surface turns from the light.',
+   tabs: [['Vanderpoel: light turning to shadow', 'pd-form', 'Vanderpoel’s torso: the lightest third of the tone (orange) faces the light; the darkest third (blue) has turned away. The untinted band between is where the form turns.', 'vTorso'], ['On the Thinker', 'form', 'Studio: lines joining points that receive the same light. Where they bunch up, the surface turns quickly.']],
+   ctl: [['azimuth', 'Moves the sun; light and shadow move over the form.'], ['diffuse', 'How strongly the surface responds to the sun.']],
+   learn: ['Getty: Shape and form', 'https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html'] },
+ { id: 'silhouette', sec: 's2', t: 'Silhouette and contour', img: 'pd-silhouette', rel: ['roles', 'overlap', 'economy'],
+   def: 'The silhouette is the outer outline of a thing, as if it were filled in black. Contours are the lines a drawing uses for edges, including inner ones where a part turns away or sits in front of another.',
+   why: 'I tried choosing a whole round outline at once instead of row by row.',
+   tabs: [['Vanderpoel: the silhouette', 'pd-silhouette', 'Vanderpoel’s kneeling figure: its outer outline (magenta), found from the drawing’s dark mass.', 'vKneel'], ['On the Thinker', 'shape', 'Studio’s Thinker, outline filled.'], ['All contour lines', 'contour-drawing', 'Every edge line Studio finds: outline, overlaps, turning edges and folds.']],
+   ctl: [['silhouette + overlaps (depth jumps)', 'Draws the outer outline and where one part passes in front of another.'], ['occluding contours (n·v = 0)', 'Adds edges where the surface turns away from you.']],
+   learn: ['Proko: Contour lines', P + 'how-to-draw-with-line-weight'] },
+ { id: 'continuation', sec: 's2', t: 'Continuing a line across a gap', img: 'continuation', rel: ['roles', 'negative'],
+   def: 'The eye continues a line across a small gap. AA authors leave such gaps on purpose (抜き, “leaving out”) so a line looks lighter but still reads as one stroke.',
+   why: 'A round rim is spelled by separate characters on separate rows with paper between them. It reads as one curve only if those characters line up.',
+   tabs: [['One curve from separate words', 'continuation', 'Saved Studio sphere. The thin magenta line joins the flank characters row by row; it is drawn here only, not in the text.'], ['Vanderpoel: broken contour', 'pd-economy', 'Vanderpoel’s line figure: the contour stops and starts, and the eye still reads one body.', 'vLine']],
+   ctl: [], noCtl: 'No Studio control: whether gaps continue a curve depends on which characters are chosen together.',
+   learn: ['AAしょくにん, tutorial 01 (ずらし and 抜き)', 'https://ccblassty.blog.fc2.com/blog-entry-5.html'] },
+ { id: 'negative', sec: 's2', t: 'Negative space vs missing construction', img: 'pd-negative-space', rel: ['construction', 'continuation'],
+   def: 'Negative space is the shape of the empty area around or between things, such as the gap between an arm and the body; it is drawn on purpose. Missing construction is a gap that appears because a part was never drawn.',
+   why: 'The whole-rim attempts left gaps where a shoulder or return was missing. Calling those gaps negative space does not fix them.',
+   tabs: [['Vanderpoel: a shaped gap', 'pd-negative-space', 'Vanderpoel’s kneeling figure: the paper enclosed between arm and back (magenta) has its own shape, and the drawing keeps it.', 'vKneel'], ['On the David', 'negative-space-david', 'Studio’s David: the gap between arm and hip.'], ['Same gap in characters', 'negative-space-david-text', 'In Studio’s text one character (^)) falls inside the gap (blue).'], ['Missing: outline left out', 'lost-edge', 'Thinker head: 68 of 1,892 outline pixels have no character near them. These gaps are accidents, not chosen.'], ['Missing: whole view blank', 'blank-view', 'v69-round sphere: the second angle drew nothing.']],
+   ctl: [], noCtl: 'No Studio control decides which gaps are kept.',
+   learn: ['Getty: Space', 'https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html'] },
+ { id: 'overlap', sec: 's3', t: 'Overlap', img: 'pd-overlap', rel: ['contact', 'silhouette'],
+   def: 'One form passes in front of another, and the front one’s edge cuts across the one behind.',
+   why: 'Carrying whole AAHub passages showed that overlaps and contacts have to be decided together with the neighbouring rows, not pasted in.',
+   tabs: [['Hokusai: umbrellas', 'pd-overlap', 'Hokusai: the front umbrella’s rim stays whole (magenta); the rim of the one behind (blue) disappears where the front one crosses it. Placed by eye.', 'hokusai'], ['On the Thinker', 'overlap', 'Studio: where the fist passes in front of the face and knee.']],
+   ctl: [['depth jump', 'Lower values find more overlap edges.'], ['silhouette + overlaps (depth jumps)', 'Turns the outline-and-overlap lines on or off.']],
+   learn: ['Proko: Overlaps', P + 'how-to-simplify-the-motion-of-the-torso-the-bean/'] },
+ { id: 'contact', sec: 's3', t: 'Contact', img: 'pd-contact', rel: ['overlap', 'value'],
+   def: 'Where one form touches or presses on another, a hand on a support, a foot on the ground. A drawing marks it where the lines meet, usually with a little darker tone.',
+   why: 'I withdrew several attempts at reusing AAHub passages because they lost required contacts.',
+   tabs: [['Vanderpoel: resting on things', 'pd-contact', 'Vanderpoel’s seated figure: hand on the support, body on the seat, foot on the ground. Marked by eye.', 'vSeat'], ['On the David', 'contact', 'Studio’s David: hand on shoulder, leg against the stump, feet on the base. Marked by eye.'], ['Contact darkening', 'occlusion-shadow', 'Studio’s Thinker: where surfaces are close and block light, such as under the fist.']],
+   ctl: [['occlusion', 'Darkens places where surfaces crowd together, which is where contacts are.']],
+   learn: ['Proko: Occlusion shadow', P + 'shading-light-and-form-basics/'] },
+ { id: 'economy', sec: 's3', t: 'Line economy', img: 'pd-economy', rel: ['silhouette', 'continuation'],
+   def: 'Using only the lines the picture needs and leaving the rest to the viewer. A few well-chosen lines read better than every edge.',
+   why: 'MAIN, my renderer, spelled every outline at the same weight and got a wireframe, not a drawing.',
+   tabs: [['Vanderpoel: a figure in a few lines', 'pd-economy', 'Vanderpoel: the whole torso in a handful of broken lines and no tone at all (every mark shown magenta).', 'vLine'], ['Every line vs fewer', 'economy', 'Studio’s Thinker head. Left: every line family Studio finds. Right: only the outline and overlaps.'], ['The wireframe in MAIN', 'sec5-main-y8', 'MAIN, Y8 view 7: outlines at one weight.']],
+   ctl: [['creases', 'Turns sharp-fold lines on or off.'], ['suggestive contours (folds)', 'Turns soft-fold lines on or off.']], ctlNote: 'Each control removes a whole family of lines. None chooses which single line matters; that choice is the open problem.',
+   learn: ['Proko: Line weight', P + 'how-to-draw-with-line-weight'] },
+ { id: 'value', sec: 's4', t: 'Value and tone', img: 'pd-value', rel: ['hatching', 'plane', 'form'],
+   def: 'How light or dark an area is. Text has no grey: tone comes from how many dots and ticks are placed and how much paper is left between them.',
+   why: 'Studio’s hatching gives the statues tone; MAIN has no tone from the scene’s light yet.',
+   tabs: [['Vanderpoel: three values', 'pd-value', 'Vanderpoel’s head: lightest third of the tone orange, darkest third blue, the middle values untinted.', 'vHead'], ['Mellan: tone without grey', 'pd-mellan', 'Mellan engraved the whole face as one spiral line. Only its thickness changes; there is no grey ink. Text tone works the same way: marks and paper, nothing else.', 'mellan'], ['On the Thinker', 'value', 'Studio: the shaded tone, with lines where it steps from one level to the next.'], ['Tone levels', 'tone-levels', 'The same tone split into four steps; each darker step adds another set of strokes.']],
+   ctl: [['tone curve', 'Pushes the whole picture lighter or darker.'], ['ambient', 'Light from everywhere: lifts the shadows.'], ['diffuse', 'Light from the sun.']],
+   learn: ['Proko: Shading basics', P + 'shading-light-and-form-basics/'] },
+ { id: 'hatching', sec: 's4', t: 'Hatching', img: 'pd-hatching', rel: ['stroke-direction', 'value'],
+   def: 'Shading with many parallel lines. Cross-hatching adds a second set at an angle for darker areas.',
+   why: 'Hatch Studio draws the statue with hatching first; its strokes are then turned into rows of dot and tick characters.',
+   tabs: [['Dürer: the sea', 'pd-hatching', 'Dürer shades the sea with one set of evenly spaced parallel strokes (magenta).', 'durer'], ['On the Thinker', 'hatching', 'Studio: the first set of hatch strokes.'], ['Cross-hatching', 'cross-hatching', 'Studio. Magenta: first set. Blue: the second set, added in darker areas.']],
+   ctl: [['t1: 1st direction', 'How dark an area must be before the first set of strokes appears.'], ['directions', 'How many crossing sets are allowed.'], ['stroke spacing (px)', 'Distance between strokes; closer means darker.']],
+   learn: ['National Portrait Gallery: Hatching', 'https://www.npg.org.uk/collections/explore/glossary-of-art-terms/hatching1'] },
+ { id: 'stroke-direction', sec: 's4', t: 'Stroke direction', img: 'stroke-direction', rel: ['hatching', 'cross-contour'],
+   def: 'Which way a set of hatch lines runs. Good hatching runs one way across a plane and turns where the form turns.',
+   why: 'In text the direction is carried by how the dots line up and by slanted ticks (｀ ´ ､); if neighbouring characters disagree, the direction is lost.',
+   tabs: [['Strokes sharing a direction', 'stroke-direction', 'Studio’s Thinker head: the strokes running at about 47° are highlighted whole.'], ['Knob turned', 'stroke-direction-45', 'Same pose with the stroke angle turned from 45° to −45°: the shared direction moves to about 137°.']],
+   ctl: [['stroke angle', 'Tilts every stroke.'], ['stroke direction', 'Chooses what the strokes follow: a fixed angle, the sun, or the outline.'], ['surface field', 'Lets strokes follow the surface instead of the screen.']],
+   learn: ['National Portrait Gallery: Hatching', 'https://www.npg.org.uk/collections/explore/glossary-of-art-terms/hatching1'] },
+ { id: 'cross-contour', sec: 's4', t: 'Cross-contour', img: 'pd-cross-contour', rel: ['form', 'stroke-direction'],
+   def: 'Lines that wrap around a form like rings around a cylinder, showing that it is round.',
+   why: 'Strokes that follow the surface stay on the statue as the camera turns, instead of sliding over it.',
+   tabs: [['Dürer: the sphere', 'pd-cross-contour', 'Dürer’s sphere: every stroke on it (magenta) curves around the ball, so the strokes alone say “round”. Sphere outline placed by eye.', 'durer'], ['On the Thinker', 'cross-contour', 'Studio, camera tilted 30°: rings fixed to the statue’s surface.']],
+   ctl: [['surface field', 'Choose “rings” to make the strokes follow these lines.'], ['stroke style', 'Straight strokes or strokes that follow the form.']],
+   learn: ['Proko: Cross-contour lines', P + 'structure-basics-making-things-look-3d/'] },
+];
+const CW = 250, RH = 160, NW = 200, NH = 92;
+const TESTS = [
+	{ id: 'A', t: 'A · Looks deliberately drawn', s: 'Reads like AAHub art: built forms, chosen lines, tone placed on purpose.', x: NW / 2, w: 3 * CW },
+	{ id: 'B', t: 'B · Holds together in motion', s: 'The drawing moves with the scene instead of boiling.', x: 4 * CW, w: NW },
+];
+const POS = {
+	construction: [0, 1], economy: [2, 1], value: [3, 1], advance: [4, 1],
+	form: [0, 2], roles: [1, 2], continuation: [2, 2], hatching: [3, 2],
+	plane: [0, 3], silhouette: [1, 3], negative: [2, 3], 'stroke-direction': [3, 3],
+	overlap: [1, 4], 'cross-contour': [3, 4],
+	contact: [1, 5],
+};
+// [from, to, linking phrase, label position along the line], read “from … phrase … to”.
+const LINKS = [
+	['A', 'construction', 'requires'], ['A', 'economy', 'requires'], ['A', 'value', 'requires'],
+	['B', 'advance', 'is hard because every mark snaps to'],
+	['construction', 'form', 'builds a'], ['form', 'plane', 'is simplified into'],
+	['construction', 'roles', 'for a round AAHub form, is built from'],
+	['roles', 'silhouette', 'together spell the'], ['silhouette', 'overlap', 'is cut by an'], ['overlap', 'contact', 'differs from'],
+	['roles', 'negative', 'a missing part leaves', .56],
+	['economy', 'continuation', 'relies on'], ['continuation', 'negative', 'chosen gaps are'],
+	['value', 'hatching', 'is drawn with'], ['hatching', 'stroke-direction', 'has a'], ['stroke-direction', 'cross-contour', 'following the surface makes'],
+];
+const byId = Object.fromEntries(T.map(x => [x.id, x]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const canvas = document.getElementById('dm-canvas'), NS = 'http://www.w3.org/2000/svg', box = {};
+TESTS.forEach(t => { const n = document.createElement('div'); n.className = 'dm-test'; n.style.left = t.x + 'px'; n.style.top = '0px'; n.style.width = t.w + 'px'; n.innerHTML = `<b>${esc(t.t)}</b><span>${esc(t.s)}</span>`; canvas.append(n); box[t.id] = { x: t.x, y: 0, w: t.w, h: NH }; });
+for (const [id, [c, r]] of Object.entries(POS)) {
+	const t = byId[id], x = c * CW, y = r * RH, n = document.createElement('div');
+	n.className = 'dm-node'; n.id = 'dm-' + id; n.tabIndex = 0; n.style.left = x + 'px'; n.style.top = y + 'px';
+	n.innerHTML = `<div class="th"><img loading="lazy" src="${IMG + t.img}.webp" alt="">${t.ctl.length ? '<i class="dm-knob">knob</i>' : ''}</div><div class="tx"><b>${esc(t.t)}</b><span>${esc(t.def.split(/(?<=\.)\s/)[0])}</span></div>`;
+	n.onclick = () => open(id); n.onkeydown = e => { if (e.key === 'Enter') open(id); };
+	n.onmouseenter = () => light(id, true); n.onmouseleave = () => light(id, false);
+	canvas.append(n); box[id] = { x, y, w: NW, h: NH };
+}
+const W = Math.max(...Object.values(box).map(b => b.x + b.w)), H = Math.max(...Object.values(box).map(b => b.y + b.h));
+canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', W); svg.setAttribute('height', H); canvas.prepend(svg);
+svg.innerHTML = '<defs><marker id="dm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--dm-edge)"/></marker></defs>';
+const anchor = (b, s) => ({ t: [b.x + b.w / 2, b.y], b: [b.x + b.w / 2, b.y + b.h], l: [b.x, b.y + b.h / 2], r: [b.x + b.w, b.y + b.h / 2] }[s]);
+const bz = (t, q0, q1, q2, q3) => (1 - t) ** 3 * q0 + 3 * (1 - t) ** 2 * t * q1 + 3 * (1 - t) * t * t * q2 + t ** 3 * q3;
+const drawn = [];
+for (const [f, to, label, lt = .5] of LINKS) {
+	const a = box[f], b = box[to], down = b.y > a.y + a.h, s1 = down ? 'b' : 'r', s2 = down ? 't' : 'l';
+	const [x0, y0] = anchor(a, s1), [x1, y1] = anchor(b, s2), k = Math.max(40, Math.abs(down ? y1 - y0 : x1 - x0) * .45);
+	const c0 = down ? [x0, y0 + k] : [x0 + k, y0], c1 = down ? [x1, y1 - k] : [x1 - k, y1];
+	const p = document.createElementNS(NS, 'path');
+	p.setAttribute('d', `M ${x0} ${y0} C ${c0} ${c1} ${x1} ${y1}`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'var(--dm-edge)'); p.setAttribute('stroke-width', 2); p.setAttribute('marker-end', 'url(#dm-arrow)'); svg.append(p);
+	const l = document.createElement('div'); l.className = 'dm-label'; l.textContent = label; l.style.left = bz(lt, x0, c0[0], c1[0], x1) + 'px'; l.style.top = bz(lt, y0, c0[1], c1[1], y1) + 'px'; canvas.append(l);
+	drawn.push({ f, to, p, l });
+}
+function light(id, on) {
+	for (const d of drawn) if (d.f === id || d.to === id) {
+		d.p.setAttribute('stroke', on ? 'var(--dm-term)' : 'var(--dm-edge)'); d.p.setAttribute('stroke-width', on ? 3 : 2); d.l.classList.toggle('lit', on);
+		document.getElementById('dm-' + (d.f === id ? d.to : d.f))?.classList.toggle('lit', on);
+	}
+}
+const drawer = document.getElementById('dm-drawer'), detail = document.getElementById('dm-detail'), ORDER = Object.keys(POS);
+const credit = k => k && SRC[k] ? ` <a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}, ${k === 'mellan' ? 'CC0' : 'public domain'} ↗</a>` : '';
+const name = id => byId[id]?.t ?? TESTS.find(t => t.id === id).t;
+function open(id) {
+	const x = byId[id]; if (!x) return; const tabs = x.tabs, i = ORDER.indexOf(id);
+	const rels = drawn.filter(d => d.f === id || d.to === id).map(d => `<button type="button" data-open="${d.f === id ? d.to : d.f}">${esc(name(d.f))} <i>${esc(d.l.textContent)}</i> ${esc(name(d.to))}</button>`).join('');
+	detail.innerHTML = `
+		<div class="dh"><h3>${esc(x.t)}</h3><button type="button" id="dm-close" aria-label="Close">Close ✕</button></div>
+		<p class="def">${esc(x.def)}</p>
+		<p class="why"><b>Why I need it:</b> ${esc(x.why)}</p>
+		<div class="plate"><img id="dm-plateimg" src="${IMG + tabs[0][1]}.webp" alt="${esc(tabs[0][0])}"><div class="cap" id="dm-platecap">${esc(tabs[0][2])}${credit(tabs[0][3])}</div>
+			${tabs.length > 1 ? `<div class="tabs">${tabs.map((v, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${esc(v[0])}</button>`).join('')}</div>` : ''}</div>
+		<div><h4>Hatch Studio control${x.ctl.length > 1 ? 's' : ''}</h4>${x.ctl.length ? `<div class="controls">${x.ctl.map(([c, what]) => `<figure><img loading="lazy" src="${IMG + C(c)}" alt="Studio control ${esc(c)}, highlighted in the real panel"><figcaption><b>${esc(c)}</b>${esc(what)}</figcaption></figure>`).join('')}</div>${x.ctlNote ? `<p class="note" style="margin-top:8px">${esc(x.ctlNote)}</p>` : ''}` : `<p class="note">${esc(x.noCtl)}</p>`}</div>
+		<div><h4>How it connects</h4><div class="rels">${rels}</div></div>
+		<p class="note">Learn more: ${x.learn[1] ? `<a href="${x.learn[1]}" target="_blank" rel="noopener">${esc(x.learn[0])} ↗</a>` : esc(x.learn[0])}</p>
+		<div class="nav"><button type="button" id="dm-prev" ${i ? '' : 'disabled'}>← ${i ? esc(byId[ORDER[i - 1]].t) : ''}</button><button type="button" id="dm-next" ${i < ORDER.length - 1 ? '' : 'disabled'}>${i < ORDER.length - 1 ? esc(byId[ORDER[i + 1]].t) : ''} →</button></div>`;
+	drawer.hidden = false; drawer.scrollTop = 0;
+	detail.querySelectorAll('.tabs button').forEach(btn => btn.onclick = () => {
+		detail.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+		const v = tabs[+btn.dataset.k], im = document.getElementById('dm-plateimg'); im.src = IMG + v[1] + '.webp'; im.alt = v[0];
+		document.getElementById('dm-platecap').innerHTML = esc(v[2]) + credit(v[3]);
+	});
+	detail.querySelectorAll('[data-open]').forEach(b => b.onclick = () => open(b.dataset.open));
+	document.getElementById('dm-close').onclick = close;
+	document.getElementById('dm-prev').onclick = () => i && open(ORDER[i - 1]);
+	document.getElementById('dm-next').onclick = () => i < ORDER.length - 1 && open(ORDER[i + 1]);
+	document.getElementById('dm-close').focus({ preventScroll: true });
+}
+function close() { drawer.hidden = true; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) close(); });
+})();
+</script>
+
+
+<h2>The short version</h2>
+<dl>
+    <dt>Proportional text</dt><dd>AAHub art is typed in Saitamaar, where every character has its own width. A character can only sit where the widths before it add up to, so changing one character moves everything after it on the row.</dd>
+    <dt>Construction</dt><dd>Building a subject from simple solids first, a ball for the head, blocks for the chest and pelvis, cylinders for the limbs, and drawing the surface over them.</dd>
+    <dt>Plane, form</dt><dd>A form is a solid with volume. A plane is a flat facet you imagine on it, like the front and the side of a face. Each plane gets its own light.</dd>
+    <dt>Cap, shoulder, flank, return</dt><dd>My names for the parts of a round outline in AAHub art: the top run (<code>＿＿＿</code>, <code>⌒</code>), the turns down (<code>／ ＼</code>), the sides (<code>{ | ）</code>) and the bottom that closes it (<code>｀ｰ-､_</code>). AA authors write each part as one whole run, sized to the form.</dd>
+    <dt>Silhouette, contour</dt><dd>The silhouette is the outer outline. Contours are all the edge lines a drawing uses, including inner ones.</dd>
+    <dt>Overlap, contact</dt><dd>Overlap: one form in front of another, cutting its edge. Contact: one form touching or resting on another.</dd>
+    <dt>Negative space</dt><dd>The shape of the empty area around and between things, drawn on purpose. Not the same as a gap left because a part was never drawn.</dd>
+    <dt>Line economy, continuation</dt><dd>Using only the lines the picture needs. AA authors leave small gaps on purpose (<code>抜き</code>); the eye carries the line across.</dd>
+    <dt>Value, hatching, stroke direction</dt><dd>Value is how light or dark an area is. Hatching makes it with parallel strokes. Good hatching runs one way across a plane and turns where the form turns.</dd>
+</dl>
+
+<p><a href="../devlog.html">All devlogs</a> · <a href="../privacy.html">Privacy</a> · <a href="../sitemap.xml">Sitemap</a></p>
+    </main>
+
+</body>
+</html>

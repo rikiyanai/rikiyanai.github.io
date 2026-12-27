@@ -1,0 +1,33 @@
+@font-face { font-family: SaitamaarAA; src: url("Saitamaar.ttf"); }
+body { overflow-x: clip; }
+.post h1 { font-size: 1.5rem; font-weight: 600; margin: 2rem 0 0.25rem; }
+.post h2 { font-size: 1.1rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+.post p, .post li, .post dd { line-height: 1.6; max-width: 42rem; }
+.post .directory li { line-height: normal; }
+.post .lede { color: #555; margin-top: 0; }
+.post code, .aa { font: 16px/17px SaitamaarAA, "MS PGothic", sans-serif; }
+.post dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 1rem; }
+.post dd { margin: 0; }
+.post table { border-collapse: collapse; margin: 1rem 0; }
+.post td, .post th { text-align: left; font-weight: normal; vertical-align: top; padding: 0.25rem 1.25rem 0.25rem 0; border-bottom: 1px solid #ccc; }
+.post th { color: #555; font-style: italic; }
+.demo { background: #fff; padding: 1rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; align-items: center; max-width: 24rem; box-sizing: border-box; }
+.demo .aa { color: #000; white-space: pre; justify-self: start; }
+.demo small { color: #555; }
+.box { margin: 1.5rem 0; }
+.box img { display: block; width: 100%; height: auto; background: #fff; }
+.box figcaption { color: #555; font-size: 0.9rem; margin-top: 0.4rem; }
+.box figcaption span { display: block; }
+.box figcaption b { font-weight: normal; font-style: italic; margin-right: 0.5ch; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+.row small { color: #555; }
+.split { position: relative; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; background: #fff; max-width: 520px; }
+.split img { pointer-events: none; }
+.split .left { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+.split .line { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; margin-left: -1px; background: #be1a33; }
+.split .tag { position: absolute; top: 6px; font-size: 12px; background: #be1a33; color: #fff; padding: 1px 6px; }
+.split .tag.l { left: 6px; }
+.split .tag.r { right: 6px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #ddd; }
+.cited p { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .post dl { grid-template-columns: 1fr; gap: 0.25rem; } .post dd { margin-bottom: 0.75rem; } .directory { flex-wrap: wrap; } }

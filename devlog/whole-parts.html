@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why the characters don't hug the form | Riki Yanai</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+    <main class="post">
+        <ul class="directory">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Works</a></li>
+            <li><a href="../art.html">Art</a></li>
+            <li><a href="https://github.com/rikiyanai">GitHub</a></li>
+        </ul>
+
+<h1>Why the characters don't hug the form</h1>
+<p class="lede">Continues from <a href="hatch-studio.html">Hatch Studio</a>, up to November 6.</p>
+<h2>In the real scenes: MAIN and Tamanegi</h2>
+<p>MAIN is the renderer as a plugin for Shallot, meant to draw its 28 example scenes and the Y8 game without code for any one scene. Tamanegi is a separate game of mine on the same engine, with a statue garden, a chapel and pews. From 25 October to 3 November most of the work went into these two: supports, returns, contacts and statues, one fix at a time.</p>
+<figure class="box">
+    <img src="img/main-1031.webp" alt="MAIN drawing the tonemapping scene: spheres as octagons">
+    <figcaption><span>MAIN on the tonemapping example, 31 October. The spheres came out as octagons and the cubes as wireframes.</span></figcaption>
+</figure>
+<figure class="box">
+    <img src="img/main-vs-tamanegi.webp" alt="The same statue in MAIN and in Tamanegi at several distances">
+    <figcaption><span><b>Left</b>a statue in MAIN, alone on a flat plane.</span><span><b>Right</b>the statue in Tamanegi's garden.</span><span class="rel">3 November, at several distances.</span></figcaption>
+</figure>
+<p>Both read as outlines at one weight, with no shading from the scene's light. Stability work held these outlines steady between frames, but a steady wireframe is still not a drawing.</p>
+
+<h2>Why the characters don't hug the form</h2>
+<p>I went back through my own notes. Twenty-one times I had written down the same complaint in different words: the characters don't hug the form. Upright strokes stack up, round sides turn into parentheses, curves turn into polygons. I had tried fourteen ways of picking characters: by pixels, by tangent, by shape, by search. Every one picked each piece's character by itself, so whatever kind of character that method favoured took over the page. That is the cause. Not the scoring, not the font: picking one piece at a time.</p>
+<p>That isn't how AA is made. A round form is a cap and a return written as whole runs, with flanks sized by how many rows it spans, and when the form grows the author inserts whole repeat units between the ends instead of stretching anything. That is how the AAHub church interiors hold up at every size.</p>
+
+<h2>Building from whole parts</h2>
+<p>So the current attempt composes each form from parts taken from AAHub art: caps, shoulders, flanks, returns, contact joins, each a whole run. It works on the Y8 game and on the example scenes, and it composes a frame in a median of 36 to 55 milliseconds. It is not right yet. On the Y8 view below, the trees and limbs still come out as stacks of upright strokes.</p>
+<figure class="box">
+    <div class="row"><div><small>composer</small><img src="img/y8-composer.webp" alt="Y8 view 7 drawn by the composer"></div><div><small>MAIN</small><img src="img/y8-main.webp" alt="Y8 view 7 drawn by MAIN"></div></div>
+    <figcaption><span>The same Y8 view drawn from whole parts (left) and by MAIN (right), 6 November.</span><span class="rel">Neither is accepted.</span></figcaption>
+</figure>
+
+<h2>Where it stands</h2>
+<p><strong>Looks drawn:</strong> no. None of the 28 example scenes and none of the Y8 subjects meet the drawing standard yet. The best drawings are Studio's hatched underdrawings, and they don't survive being turned into text. On the latest MAIN capture of the tonemapping scene, almost nothing drew at all.</p>
+<figure class="box">
+    <div class="split" data-split><img src="img/main-1106-mesh.webp" alt="Tonemapping scene, 3D render"><img class="left" src="img/main-1106-text.webp" alt="Tonemapping scene in MAIN text, almost empty"><span class="line"></span><span class="tag l">text</span><span class="tag r">scene</span></div>
+    <figcaption><span><b>Left</b>MAIN's text, 6 November.</span><span><b>Right</b>the scene it should draw.</span></figcaption>
+</figure>
+<p><strong>Holds together in motion:</strong> not worked on directly since the last post. The one sign so far is the sphere: outlines built from whole parts survive a camera turn, while the marks inside change from view to view.</p>
+<p>Next: every form built from whole cooperating parts, with tone from the scene's light, judged by eye against the AAHub references and the church walkthrough before any number.</p>
+<p>Any advice would be appreciated.</p>
+
+<h2>Works cited</h2>
+<div class="cited">
+    <p>AAHub. 宗教施設（教会・その他）. Church and statue pieces used as references, including aa[159] (the hand).</p>
+    <p>AAしょくにん. アスキーアートの作り方01「線を引き、色を塗る」. On ずらし and 抜き. <a href="https://ccblassty.blog.fc2.com/blog-entry-5.html">ccblassty.blog.fc2.com</a></p>
+</div>
+
+<p><a href="../devlog.html">All devlogs</a> · <a href="../privacy.html">Privacy</a> · <a href="../sitemap.xml">Sitemap</a></p>
+    </main>
+<script>
+for (const s of document.querySelectorAll('[data-split]')) {
+	const set = x => { const r = s.getBoundingClientRect(); s.style.setProperty('--x', Math.min(100, Math.max(0, (x - r.left) / r.width * 100)) + '%'); };
+	let down = false;
+	s.addEventListener('pointerdown', e => { down = true; s.setPointerCapture(e.pointerId); set(e.clientX); });
+	s.addEventListener('pointermove', e => { if (down) set(e.clientX); });
+	s.addEventListener('pointerup', () => { down = false; });
+	s.tabIndex = 0; s.setAttribute('role', 'slider'); s.setAttribute('aria-label', 'Comparison: drag to move the red line');
+	s.addEventListener('keydown', e => { const v = parseFloat(getComputedStyle(s).getPropertyValue('--x')) || 50; if (e.key === 'ArrowLeft') s.style.setProperty('--x', Math.max(0, v - 5) + '%'); if (e.key === 'ArrowRight') s.style.setProperty('--x', Math.min(100, v + 5) + '%'); });
+}
+</script>
+</body>
+</html>

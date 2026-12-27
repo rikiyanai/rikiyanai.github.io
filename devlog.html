@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devlog | Riki Yanai</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .directory { flex-wrap: wrap; }
+        h2 { font-size: 1rem; font-weight: normal; font-style: italic; color: #555; margin: 2.5rem 0 1.25rem; }
+        .posts, .videos { list-style: none; margin: 0; padding: 0; }
+        .posts li { margin-bottom: 1.5rem; }
+        .posts a, .videos a { font-size: 1.1rem; color: #1a0dab; }
+        .posts p, .videos p { margin: 0.35rem 0 0; color: #444; }
+        .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem 1.25rem; margin-bottom: 2.5rem; }
+        .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #ddd; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <ul class="directory">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="research.html">Works</a></li>
+            <li><a href="art.html">Art</a></li>
+            <li><a href="https://github.com/rikiyanai">GitHub</a></li>
+        </ul>
+
+        <section aria-labelledby="posts-heading">
+            <h2 id="posts-heading">Posts</h2>
+            <ul class="posts">
+                <li>
+                    <a href="devlog/whole-parts.html">Why the characters don't hug the form</a>
+                    <p>Fourteen ways of picking characters all failed the same way.</p>
+                </li>
+                <li>
+                    <a href="devlog/hatch-studio.html">Hatch Studio: draw it first, then type it</a>
+                    <p>Hatching a statue like a pen drawing before turning it into text.</p>
+                </li>
+                <li>
+                    <a href="devlog/drawing-words.html">Drawing words I use for ASCII art</a>
+                    <p>A map of construction, plane, contour, hatching and the rest, with pictures.</p>
+                </li>
+                <li>
+                    <a href="devlog/glyph-crawl.html">Why text shimmers when the camera moves</a>
+                    <p>Four different problems that look the same.</p>
+                </li>
+                <li>
+                    <a href="devlog/proportional-text.html">Change one character and the whole row moves</a>
+                    <p>Notes on Saitamaar, the font Japanese text art is typed in.</p>
+                </li>
+                <li>
+                    <a href="https://rikiworld.com/isocontour-church/devlog.html">Trying to Make a Structural ASCII Shader</a>
+                    <p>October 21, 2026. The iso contour, the church and the typist, with live comparisons.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="videos-heading">
+            <h2 id="videos-heading">Godot videos</h2>
+            <ul class="videos">
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/OrEt2npwIv0" title="What Changed in Sept" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=OrEt2npwIv0">What Changed in Sept</a>
+                    <p>October 7, 2026. The True FF path against the classic FC path, the texel splatting one.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/fk_4ys9_AwQ" title="Texel splatting latest state, failing" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=fk_4ys9_AwQ">Texel splatting latest state, failing</a>
+                    <p>September 5, 2026. Ghost geometry, trees that pulse and terrain that breathes.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Q128-gWN17c" title="New Visuals, TUI launcher, and Current Shimmer Diagnostic" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=Q128-gWN17c">New Visuals, TUI launcher, and Current Shimmer Diagnostic</a>
+                    <p>September 3, 2026. Fog, tilt shift, better trees and water. Ortho and perspective, weather, god rays and night.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WetF3hwTBVc" title="Jitter/Shimmer Texel Splatting Test" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=WetF3hwTBVc">Jitter/Shimmer Texel Splatting Test</a>
+                    <p>August 15, 2026. I think shimmer and jitter is back. Short test in perspective mode.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Tlc4yzkC53Q" title="Dogfights, Stalling/Jitter Regressions" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=Tlc4yzkC53Q">Dogfights, Stalling/Jitter Regressions</a>
+                    <p>August 5, 2026. Crash explosions with Arabic glyphs and ejection. The plane stalls at random.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aIqGw4WDBWE" title="Buggy billboard sprites, boat addition, jitter regressions" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=aIqGw4WDBWE">Buggy billboard sprites, boat addition, jitter regressions</a>
+                    <p>August 1, 2026. Ortho seems to have slightly regressed.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/348l_2dC0Hw" title="Bonfire using Arabic glyphs, perf improvements, grass visual regression" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=348l_2dC0Hw">Bonfire using Arabic glyphs, perf improvements, grass visual regression</a>
+                    <p>July 27, 2026. Better fps but the grass looks worse, in ortho too.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/TlOc3ZyMl10" title="FINALLY!" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=TlOc3ZyMl10">FINALLY!</a>
+                    <p>July 16, 2026. Fixed, though still sketchy. At least the ghost mesh is gone.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WG0NayBKJlw" title="Devlog 3: GHOST MESH STILL FAILING" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=WG0NayBKJlw">Devlog 3: GHOST MESH STILL FAILING</a>
+                    <p>July 16, 2026. Dylan Ebert's cube mapping for ASCII cells and the Godot compositor.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/2rqpNV76qLw" title="Perspective mode devlog #2: Still Failing" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=2rqpNV76qLw">Perspective mode devlog #2: Still Failing</a>
+                    <p>July 9, 2026. No stable owner for each ASCII cell in perspective.</p>
+                </li>
+                <li>
+                    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/tGbZAWvEwmA" title="Compositor Issues" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a href="https://www.youtube.com/watch?v=tGbZAWvEwmA">Compositor Issues</a>
+                    <p>July 6, 2026. A record of my failed attempts at fixing perspective shimmer.</p>
+                </li>
+            </ul>
+        </section>
+
+        <p><a href="privacy.html">Privacy</a> · <a href="sitemap.xml">Sitemap</a></p>
+    </main>
+</body>
+</html>
