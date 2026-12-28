@@ -2449,7 +2449,7 @@ function personConfidenceLabel(person){
     : personIdentityUncertain(person)?"candidate / unresolved identity":"established family member";
 }
 function treeLabel(person){
-  if(!personIdentityUncertain(person) && person.birth?.kind==="unknown" && person.death?.kind==="unknown") return "Dates not recorded";
+  if(!personIdentityUncertain(person) && person.birth?.kind==="unknown" && person.death?.kind==="unknown" && !person.birth.stated_value && !person.death.stated_value) return "Dates not recorded";
   const t=personTemporal(person);
   const b=t.birthLabel||(person.birth&&person.birth.stated_value)||null;
   const d=t.deathLabel||(person.death&&person.death.stated_value)||null;
