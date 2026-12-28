@@ -2429,8 +2429,8 @@ function nameConflictLine(person){
   }
   if(c.owner_stated||c.archive_and_seed_stated){
     return `This person's name order is disputed: family memory says "${c.owner_stated}", `
-      +`the written reconstruction has carried "${c.archive_and_seed_stated}", and no document `
-      +`found so far prints either — they print only the shorter form.`;
+      +`the written reconstruction has carried "${c.archive_and_seed_stated}". `
+      +(c.documents_state||"The complete registered form remains to be checked.");
   }
   return "";
 }
